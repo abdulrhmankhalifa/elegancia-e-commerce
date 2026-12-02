@@ -1,8 +1,11 @@
+import 'package:elegancia/core/di/di.dart';
 import 'package:flutter/material.dart';
 
 import 'features/splash/splash_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  configureDependencies();
   runApp(const MyApp());
 }
 

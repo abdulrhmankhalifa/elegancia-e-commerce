@@ -1,0 +1,52 @@
+# Implementation Log
+
+## Task 1: Login Screen UI Implementation
+- **Date:** 2026-12-02
+- **Files Created:**
+  - `lib/features/common/widgets/custom_text_field.dart`
+  - `lib/features/common/widgets/primary_button.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Files Modified:**
+  - `lib/core/assets/app_vectors.dart`
+  - `lib/core/theme/app_colors.dart`
+  - `lib/features/auth/login/ui/view/login_screen.dart`
+- **Reusable Widgets Created or Reused:**
+  - Created `CustomTextField` and `PrimaryButton` in `lib/features/common/widgets/`.
+- **Important Implementation Decisions:**
+  - Populated empty `AppVectors` with `passwordClosedEye` and `passwordOpenEye` pointing to existing SVG assets in `assets/vectors/`.
+  - Added `AppColors.inputFill` (`#EDE9E4`) and `AppColors.white` (`#FFFFFF`) to `AppColors`.
+  - Set `Scaffold.backgroundColor` to `AppColors.primary` directly in `LoginScreen` without altering `main.dart`.
+  - Used `SafeArea`, `LayoutBuilder`, `SingleChildScrollView`, `ConstrainedBox`, and `Wrap` for responsive behavior across screen sizes, keyboard appearance, and text scaling.
+  - Preserved existing `LoginCubit` field without wiring API calls (UI-only scope).
+- **Errors Encountered & Resolution:**
+  - Initial `edit_file` on `app_colors.dart` failed due to line-ending mismatch; resolved by writing the file directly.
+- **Remaining Tasks:**
+  - Implement additional screens as Figma designs are provided.
+
+## Task 2: Create Account Screen UI Implementation
+- **Date:** 2026-12-03
+- **Files Created:**
+  - `lib/features/auth/create_account/ui/view/create_account_screen.dart`
+- **Files Modified:**
+  - `lib/core/constants/auth_constants.dart`
+  - `lib/features/auth/common/widgets/create_account_footer.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Reused `CustomTextField`, `PrimaryButton`, and `CreateAccountFooter`.
+  - Updated `CreateAccountFooter` to render its `mainText` and `pressedText` parameters (instead of hardcoded strings) and accept an optional `onPressed` callback while preserving `LoginScreen` compatibility.
+- **Important Implementation Decisions:**
+  - Added Create Account string constants (`fullName`, `mockFullName`, `mockRegisterEmail`, `confirmPassword`, `phoneNumber`, `mockPhoneNumber`, `alreadyHaveAccount`) to `AuthConstants`.
+  - Defaulted both Password and Confirm Password fields to obscured (`_isPasswordVisible = false`, `_isConfirmPasswordVisible = false`) with independent eye-icon toggles via a private `_buildPasswordVisibilityIcon` helper.
+  - Used `SafeArea`, `LayoutBuilder`, `SingleChildScrollView`, and `ConstrainedBox` for responsive scrolling across screen sizes and keyboard states.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Wire navigation between Login and Create Account when requested, and implement upcoming screens from Figma designs.
