@@ -4,7 +4,8 @@ import 'package:retrofit/retrofit.dart';
 
 import '../../../core/constants/network_constants.dart';
 import '../models/request/login_request.dart';
-import '../models/response/auth/login_response.dart';
+import '../models/request/sign_up_request.dart';
+import '../models/response/auth/auth_response.dart';
 
 part 'api_services.g.dart';
 
@@ -15,5 +16,8 @@ abstract class ApiServices {
   factory ApiServices(Dio dio) = _ApiServices;
 
   @POST(NetworkConstants.loginApi)
-  Future<LoginResponse> login(@Body() LoginRequest request);
+  Future<AuthResponse> login(@Body() LoginRequest request);
+
+  @POST(NetworkConstants.signUpApi)
+  Future<AuthResponse> signUp(@Body() SignUpRequest request);
 }

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:elegancia/features/network/models/request/login_request.dart';
-import 'package:elegancia/features/network/models/response/auth/login_response.dart';
+import 'package:elegancia/features/network/models/response/auth/auth_response.dart';
 import 'package:elegancia/features/network/utils/api_result.dart';
 import 'package:injectable/injectable.dart';
 
@@ -13,7 +13,7 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
   final ApiServices _apiServices;
   LoginRemoteDataSourceImpl(this._apiServices);
   @override
-  Future<ApiResult<LoginResponse>> login(LoginRequest request) async {
+  Future<ApiResult<AuthResponse>> login(LoginRequest request) async {
     try {
       final response = await _apiServices.login(request);
       return SuccessApiResult(data: response);

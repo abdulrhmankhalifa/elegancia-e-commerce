@@ -2,14 +2,14 @@
 
 import 'package:elegancia/features/network/models/response/auth/user.dart';
 
-class LoginResponse {
+class AuthResponse {
   String? message;
   User? user;
   String? token;
 
-  LoginResponse({this.message, this.user, this.token});
+  AuthResponse({this.message, this.user, this.token});
 
-  LoginResponse.fromJson(Map<String, dynamic> json) {
+  AuthResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];
     user = json['user'] != null ? User.fromJson(json['user']) : null;
     token = json['token'];
