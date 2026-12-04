@@ -1,8 +1,14 @@
+import 'package:elegancia/core/di/di.dart';
 import 'package:flutter/material.dart';
 
+import 'core/shared_pref/shared_pref_utils.dart';
 import 'features/splash/splash_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SharedPrefUtils.init();
+  configureDependencies();
+
   runApp(const MyApp());
 }
 

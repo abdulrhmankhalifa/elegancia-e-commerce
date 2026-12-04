@@ -14,6 +14,18 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.5.1
+  retrofit: ^4.10.0
+  logger: ^2.8.0
+  json_annotation: ^4.12.0
+  dio: ^5.11.1
+  pretty_dio_logger: ^1.4.0
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  injectable: ^3.0.0
+  shared_preferences: ^2.5.6
+  fluttertoast: ^10.0.3
+
+
 
 dev_dependencies:
   flutter_test:
@@ -22,6 +34,10 @@ dev_dependencies:
 
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  injectable_generator: ^3.0.2
+  retrofit_generator: ^10.3.3
+  build_runner: ^2.15.1
+  json_serializable: ^6.15.2
 
 
 flutter:
