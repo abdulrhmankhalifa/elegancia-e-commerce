@@ -50,3 +50,30 @@
   - None.
 - **Remaining Tasks:**
   - Wire navigation between Login and Create Account when requested, and implement upcoming screens from Figma designs.
+
+## Task 3: Home Screen & Main Tabs Bottom Bar UI Implementation
+- **Date:** 2026-12-09
+- **Files Created:**
+  - `lib/core/constants/home_constants.dart`
+  - `lib/features/ecommerce/common/widgets/app_search_bar.dart`
+  - `lib/features/ecommerce/common/widgets/category_card.dart`
+  - `lib/features/ecommerce/common/widgets/product_card.dart`
+  - `lib/features/ecommerce/tabs/home/ui/view/home_screen.dart`
+- **Files Modified:**
+  - `lib/features/ecommerce/main_tabs/main_tabs_screen.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Created `AppSearchBar`, `CategoryCard`, and `ProductCard` in `lib/features/ecommerce/common/widgets/`.
+- **Important Implementation Decisions:**
+  - Replaced `Placeholder()` in `MainTabsScreen` with an `IndexedStack` and the 4-icon dark brown bottom navigation bar (`AppColors.onPrimary`) from the Figma screenshot, hosting `HomeScreen` at tab index 0 and placeholder views for tabs 1–3.
+  - Used temporary visual placeholders with optional `imageAsset` support for promo banners, category cards, and product cards because those image assets are not yet present in `assets/images/`.
+  - Built the banner carousel with `PageView.builder(viewportFraction: 0.78)` starting at page `300` (`% 3 == 0`) so adjacent banners peek on both sides while dot 0 is active.
+  - Built the product grid using `IntrinsicHeight` rows of `Expanded` `ProductCard`s (2 columns on phones, 3 on >=600dp) so cards never overflow under large Android text scaling.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Implement Categories, Wishlist, Profile, Cart, and Product Details screens from Figma screenshots and replace temporary image placeholders with final assets.

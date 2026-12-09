@@ -1,5 +1,6 @@
 import 'package:elegancia/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 abstract final class AppTheme {
   static ThemeData get lightTheme => ThemeData(
@@ -10,43 +11,43 @@ abstract final class AppTheme {
       backgroundColor: AppColors.primary,
       elevation: 0,
     ),
-    textTheme: const TextTheme(
-      titleLarge: TextStyle(
+    textTheme: TextTheme(
+      titleLarge: GoogleFonts.crimsonText(
         fontSize: 20,
         fontWeight: FontWeight.normal,
         color: AppColors.onPrimary,
       ),
-      titleMedium: TextStyle(
+      titleMedium: GoogleFonts.crimsonText(
         fontSize: 16,
         fontWeight: FontWeight.bold,
         color: AppColors.onPrimary,
       ),
-      titleSmall: TextStyle(
+      titleSmall: GoogleFonts.crimsonText(
         fontSize: 16,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w600,
         color: AppColors.onPrimary,
       ),
-      displayLarge: TextStyle(
+      displayLarge: GoogleFonts.crimsonText(
         fontSize: 24,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w600,
         color: AppColors.onPrimary,
       ),
-      displayMedium: TextStyle(
+      displayMedium: GoogleFonts.crimsonText(
         fontSize: 16,
         fontWeight: FontWeight.normal,
         color: AppColors.onPrimary,
       ),
-      displaySmall: TextStyle(
+      displaySmall: GoogleFonts.crimsonText(
         fontSize: 12,
         fontWeight: FontWeight.normal,
         color: AppColors.secondary,
       ),
-      bodySmall: TextStyle(
+      bodySmall: GoogleFonts.crimsonText(
         fontSize: 10,
         fontWeight: FontWeight.normal,
         color: AppColors.onPrimary,
       ),
-      bodyMedium: TextStyle(
+      bodyMedium: GoogleFonts.crimsonText(
         fontSize: 14,
         fontWeight: FontWeight.normal,
         color: AppColors.onPrimary,

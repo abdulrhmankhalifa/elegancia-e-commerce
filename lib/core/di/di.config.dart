@@ -53,17 +53,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i28.SignUpRemoteDataSource>(
       () => _i503.SignUpRemoteDataSourceImpl(gh<_i392.ApiServices>()),
     );
-    gh.factory<_i988.SignUpRepository>(
-      () => _i790.SignUpRepositoryImpl(
-        gh<_i28.SignUpRemoteDataSource>(),
-        gh<_i702.SharedPrefUtils>(),
-      ),
-    );
     gh.factory<_i520.LoginRemoteDataSource>(
       () => _i1060.LoginRemoteDataSourceImpl(gh<_i392.ApiServices>()),
-    );
-    gh.factory<_i775.SignUpUsecase>(
-      () => _i775.SignUpUsecase(gh<_i988.SignUpRepository>()),
     );
     gh.factory<_i354.LoginRepository>(
       () => _i823.LoginRepositoryImpl(
@@ -71,11 +62,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i702.SharedPrefUtils>(),
       ),
     );
-    gh.factory<_i435.SignUpCubit>(
-      () => _i435.SignUpCubit(gh<_i775.SignUpUsecase>()),
+    gh.factory<_i988.SignUpRepository>(
+      () => _i790.SignUpRepositoryImpl(gh<_i28.SignUpRemoteDataSource>()),
     );
     gh.factory<_i817.LoginUsecase>(
       () => _i817.LoginUsecase(gh<_i354.LoginRepository>()),
+    );
+    gh.factory<_i775.SignUpUsecase>(
+      () => _i775.SignUpUsecase(gh<_i988.SignUpRepository>()),
+    );
+    gh.factory<_i435.SignUpCubit>(
+      () => _i435.SignUpCubit(gh<_i775.SignUpUsecase>()),
     );
     gh.factory<_i119.LoginCubit>(
       () => _i119.LoginCubit(gh<_i817.LoginUsecase>()),

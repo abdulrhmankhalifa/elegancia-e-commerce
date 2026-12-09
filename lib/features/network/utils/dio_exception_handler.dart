@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:elegancia/features/network/utils/api_result.dart';
 
-ApiResult<T> dioExceptionHandler<T>(e) {
+ApiResult<T> dioExceptionHandler<T>(DioException e) {
   switch (e.type) {
     case DioExceptionType.connectionTimeout ||
         DioExceptionType.receiveTimeout ||

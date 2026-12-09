@@ -14,7 +14,6 @@ class BaseStates<T> {
   }
 
   BaseStates.success({this.errorMessage = '', this.data}) {
-    ;
     status = Status.success;
   }
 

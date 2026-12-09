@@ -24,6 +24,7 @@ dependencies:
   injectable: ^3.0.0
   shared_preferences: ^2.5.6
   fluttertoast: ^10.0.3
+  google_fonts: ^9.0.0
 
 
 
