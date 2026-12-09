@@ -48,3 +48,45 @@
 - **Used In:**
   - `lib/features/auth/login/ui/view/login_screen.dart`
   - `lib/features/auth/create_account/ui/view/create_account_screen.dart`
+
+## 4. `AppSearchBar`
+- **File Location:** `lib/features/ecommerce/common/widgets/app_search_bar.dart`
+- **Purpose:** Outlined warm-tinted search bar with search icon and Elegancia typography/border styling.
+- **Important Parameters:**
+  - `hintText` (`String`, required)
+  - `controller` (`TextEditingController?`)
+  - `onChanged` (`ValueChanged<String>?`)
+  - `onSubmitted` (`ValueChanged<String>?`)
+  - `onTap` (`VoidCallback?`)
+  - `readOnly` (`bool`, default `false`)
+- **Used In:**
+  - `lib/features/ecommerce/tabs/home/ui/view/home_screen.dart`
+
+## 5. `CategoryCard`
+- **File Location:** `lib/features/ecommerce/common/widgets/category_card.dart`
+- **Purpose:** Portrait category card (`0.78` aspect ratio) with rounded corners, `Image.asset` support (or temporary placeholder), and centered category label.
+- **Important Parameters:**
+  - `title` (`String`, required)
+  - `width` (`double`, required)
+  - `imageAsset` (`String?`)
+  - `onTap` (`VoidCallback?`)
+- **Used In:**
+  - `lib/features/ecommerce/tabs/home/ui/view/home_screen.dart`
+
+## 6. `ProductCard`
+- **File Location:** `lib/features/ecommerce/common/widgets/product_card.dart`
+- **Purpose:** Bordered product card with `0.95` aspect-ratio image area (or temporary placeholder), top-left cart toggle icon, top-right favorite toggle icon, title, subtitle, current/strikethrough price, and star rating.
+- **Important Parameters:**
+  - `title` (`String`, required)
+  - `subtitle` (`String`, required)
+  - `price` (`String`, required)
+  - `rating` (`String`, required)
+  - `oldPrice` (`String?`)
+  - `imageAsset` (`String?`)
+  - `isFavorite` (`bool`, default `false`)
+  - `isInCart` (`bool`, default `false`)
+  - `onTap` (`VoidCallback?`)
+  - `onFavoriteTap` (`VoidCallback?`)
+  - `onCartTap` (`VoidCallback?`)
+- **Used In:**
+  - `lib/features/ecommerce/tabs/home/ui/view/home_screen.dart`

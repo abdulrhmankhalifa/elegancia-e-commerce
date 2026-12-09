@@ -1,10 +1,105 @@
+import 'package:elegancia/features/ecommerce/tabs/categories/ui/view/categories_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-class MainTabsScreen extends StatelessWidget {
+import '../../../core/assets/app_vectors.dart';
+import '../../../core/theme/app_colors.dart';
+import '../tabs/home/ui/view/home_screen.dart';
+import '../tabs/profile/ui/view/profile_screen.dart';
+import '../tabs/wishlist/wishlist_screen.dart';
+
+class MainTabsScreen extends StatefulWidget {
   const MainTabsScreen({super.key});
 
   @override
+  State<MainTabsScreen> createState() => _MainTabsScreenState();
+}
+
+class _MainTabsScreenState extends State<MainTabsScreen> {
+  int _selectedIndex = 0;
+
+  void _onSelectTab(int index) {
+    if (_selectedIndex == index) return;
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      backgroundColor: AppColors.primary,
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [
+          HomeScreen(onAllCategoriesTap: () => _onSelectTab(1)),
+          CategoriesScreen(),
+          WishlistScreen(),
+          ProfileScreen(),
+        ],
+      ),
+      bottomNavigationBar: _EleganciaBottomNavBar(
+        selectedIndex: _selectedIndex,
+        onTap: _onSelectTab,
+      ),
+    );
+  }
+}
+
+class _EleganciaBottomNavBar extends StatelessWidget {
+  const _EleganciaBottomNavBar({
+    required this.selectedIndex,
+    required this.onTap,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onTap;
+
+  static const List<({String icon, String label})> _items = [
+    (icon: AppVectors.homeTab, label: 'Home'),
+    (icon: AppVectors.categoryTab, label: 'Categories'),
+    (icon: AppVectors.wishlistTab, label: 'Wishlist'),
+    (icon: AppVectors.profileTab, label: 'Profile'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: AppColors.onPrimary,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 58,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: List.generate(_items.length, (index) {
+              final item = _items[index];
+              final isSelected = index == selectedIndex;
+
+              return Expanded(
+                child: Semantics(
+                  label: item.label,
+                  selected: isSelected,
+                  button: true,
+                  child: InkWell(
+                    onTap: () => onTap(index),
+                    child: SizedBox(
+                      height: 58,
+                      child: Center(
+                        child: SvgPicture.asset(
+                          item.icon,
+                          width: 24,
+                          height: 24,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
+      ),
+    );
   }
 }

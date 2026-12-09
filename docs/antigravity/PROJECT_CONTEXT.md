@@ -17,6 +17,7 @@ lib/
 │   │   └── app_vectors.dart
 │   ├── constants/
 │   │   ├── auth_constants.dart
+│   │   ├── home_constants.dart
 │   │   └── network_constants.dart
 │   ├── di/
 │   │   ├── di.dart
@@ -53,6 +54,18 @@ lib/
     │       ├── custom_text_field.dart
     │       └── primary_button.dart
     ├── ecommerce/
+    │   ├── common/
+    │   │   └── widgets/
+    │   │       ├── app_search_bar.dart
+    │   │       ├── category_card.dart
+    │   │       └── product_card.dart
+    │   ├── main_tabs/
+    │   │   └── main_tabs_screen.dart
+    │   └── tabs/
+    │       └── home/
+    │           └── ui/
+    │               └── view/
+    │                   └── home_screen.dart
     ├── network/
     │   ├── api/
     │   ├── models/
@@ -64,11 +77,11 @@ lib/
 ## Theme & Design System
 - **Colors (`lib/core/theme/app_colors.dart`):**
   - `AppColors.primary`: `#F9F8F6` (screen background)
-  - `AppColors.onPrimary`: `#411605` (espresso brown — primary text, button background, icons)
+  - `AppColors.onPrimary`: `#411605` (espresso brown — primary text, button background, bottom nav background, icons)
   - `AppColors.secondary`: `#CC411706` (80% opacity brown — secondary/subtitle & hint text)
   - `AppColors.tertiary`: `#FFFF5449` (error accent)
   - `AppColors.inputFill`: `#FFEDE9E4` (soft warm beige input fill)
-  - `AppColors.white`: `#FFFFFFFF` (button foreground text)
+  - `AppColors.white`: `#FFFFFFFF` (button/nav foreground text & product card surface)
 - **Theme (`lib/core/theme/app_theme.dart`):**
   - `AppTheme.lightTheme` defines `scaffoldBackgroundColor`, `appBarTheme`, and `textTheme` (`titleLarge`, `titleMedium`, `titleSmall`, `displayLarge`, `displayMedium`, `displaySmall`, `bodySmall`, `bodyMedium`).
   - Note: `lib/main.dart` currently mounts `MaterialApp` without `theme: AppTheme.lightTheme`, so screens explicitly set `backgroundColor: AppColors.primary` and read styles from `AppTheme.lightTheme.textTheme`.
@@ -77,11 +90,13 @@ lib/
   - Vectors (`lib/core/assets/app_vectors.dart`): `passwordClosedEye` (`assets/vectors/password_closed_eye.svg`), `passwordOpenEye` (`assets/vectors/password_open_eye.svg`).
 
 ## Shared Widgets Location
-- `lib/features/common/widgets/`
+- General shared widgets: `lib/features/common/widgets/`
+- Auth shared widgets: `lib/features/auth/common/widgets/`
+- E-commerce shared widgets: `lib/features/ecommerce/common/widgets/`
 
 ## Implementation Conventions
 - Keep UI decoupled from API/business logic unless explicitly requested.
-- Prefer responsive sizing (`LayoutBuilder`, `ConstrainedBox`, `SingleChildScrollView`, `SafeArea`, `Wrap`) over hardcoded screen dimensions.
+- Prefer responsive sizing (`LayoutBuilder`, `ConstrainedBox`, `SingleChildScrollView`, `SafeArea`, `Wrap`, `IntrinsicHeight`) over hardcoded screen dimensions.
 - Use `const` constructors where possible and follow `package:flutter_lints/flutter.yaml`.
 
 ## Existing Dependencies (`pubspec.yaml`)
@@ -90,5 +105,6 @@ lib/
 - `get_it`, `injectable`: Dependency injection.
 - `dio`, `pretty_dio_logger`, `retrofit`, `json_annotation`: Networking & serialization.
 - `shared_preferences`: Local key-value persistence.
+- `fluttertoast`: Toast notifications.
 - `logger`: Logging.
 - `cupertino_icons`: iOS-style icons.
