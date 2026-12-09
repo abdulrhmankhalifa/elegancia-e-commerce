@@ -1,0 +1,79 @@
+# Implementation Log
+
+## Task 1: Login Screen UI Implementation
+- **Date:** 2026-12-02
+- **Files Created:**
+  - `lib/features/common/widgets/custom_text_field.dart`
+  - `lib/features/common/widgets/primary_button.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Files Modified:**
+  - `lib/core/assets/app_vectors.dart`
+  - `lib/core/theme/app_colors.dart`
+  - `lib/features/auth/login/ui/view/login_screen.dart`
+- **Reusable Widgets Created or Reused:**
+  - Created `CustomTextField` and `PrimaryButton` in `lib/features/common/widgets/`.
+- **Important Implementation Decisions:**
+  - Populated empty `AppVectors` with `passwordClosedEye` and `passwordOpenEye` pointing to existing SVG assets in `assets/vectors/`.
+  - Added `AppColors.inputFill` (`#EDE9E4`) and `AppColors.white` (`#FFFFFF`) to `AppColors`.
+  - Set `Scaffold.backgroundColor` to `AppColors.primary` directly in `LoginScreen` without altering `main.dart`.
+  - Used `SafeArea`, `LayoutBuilder`, `SingleChildScrollView`, `ConstrainedBox`, and `Wrap` for responsive behavior across screen sizes, keyboard appearance, and text scaling.
+  - Preserved existing `LoginCubit` field without wiring API calls (UI-only scope).
+- **Errors Encountered & Resolution:**
+  - Initial `edit_file` on `app_colors.dart` failed due to line-ending mismatch; resolved by writing the file directly.
+- **Remaining Tasks:**
+  - Implement additional screens as Figma designs are provided.
+
+## Task 2: Create Account Screen UI Implementation
+- **Date:** 2026-12-03
+- **Files Created:**
+  - `lib/features/auth/create_account/ui/view/create_account_screen.dart`
+- **Files Modified:**
+  - `lib/core/constants/auth_constants.dart`
+  - `lib/features/auth/common/widgets/create_account_footer.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Reused `CustomTextField`, `PrimaryButton`, and `CreateAccountFooter`.
+  - Updated `CreateAccountFooter` to render its `mainText` and `pressedText` parameters (instead of hardcoded strings) and accept an optional `onPressed` callback while preserving `LoginScreen` compatibility.
+- **Important Implementation Decisions:**
+  - Added Create Account string constants (`fullName`, `mockFullName`, `mockRegisterEmail`, `confirmPassword`, `phoneNumber`, `mockPhoneNumber`, `alreadyHaveAccount`) to `AuthConstants`.
+  - Defaulted both Password and Confirm Password fields to obscured (`_isPasswordVisible = false`, `_isConfirmPasswordVisible = false`) with independent eye-icon toggles via a private `_buildPasswordVisibilityIcon` helper.
+  - Used `SafeArea`, `LayoutBuilder`, `SingleChildScrollView`, and `ConstrainedBox` for responsive scrolling across screen sizes and keyboard states.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Wire navigation between Login and Create Account when requested, and implement upcoming screens from Figma designs.
+
+## Task 3: Home Screen & Main Tabs Bottom Bar UI Implementation
+- **Date:** 2026-12-09
+- **Files Created:**
+  - `lib/core/constants/home_constants.dart`
+  - `lib/features/ecommerce/common/widgets/app_search_bar.dart`
+  - `lib/features/ecommerce/common/widgets/category_card.dart`
+  - `lib/features/ecommerce/common/widgets/product_card.dart`
+  - `lib/features/ecommerce/tabs/home/ui/view/home_screen.dart`
+- **Files Modified:**
+  - `lib/features/ecommerce/main_tabs/main_tabs_screen.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Created `AppSearchBar`, `CategoryCard`, and `ProductCard` in `lib/features/ecommerce/common/widgets/`.
+- **Important Implementation Decisions:**
+  - Replaced `Placeholder()` in `MainTabsScreen` with an `IndexedStack` and the 4-icon dark brown bottom navigation bar (`AppColors.onPrimary`) from the Figma screenshot, hosting `HomeScreen` at tab index 0 and placeholder views for tabs 1–3.
+  - Used temporary visual placeholders with optional `imageAsset` support for promo banners, category cards, and product cards because those image assets are not yet present in `assets/images/`.
+  - Built the banner carousel with `PageView.builder(viewportFraction: 0.78)` starting at page `300` (`% 3 == 0`) so adjacent banners peek on both sides while dot 0 is active.
+  - Built the product grid using `IntrinsicHeight` rows of `Expanded` `ProductCard`s (2 columns on phones, 3 on >=600dp) so cards never overflow under large Android text scaling.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Implement Categories, Wishlist, Profile, Cart, and Product Details screens from Figma screenshots and replace temporary image placeholders with final assets.
