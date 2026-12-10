@@ -6,6 +6,8 @@ import '../../../core/constants/network_constants.dart';
 import '../models/request/login_request.dart';
 import '../models/request/sign_up_request.dart';
 import '../models/response/auth/auth_response.dart';
+import '../models/response/ecommerce/categories/categories_response.dart';
+import '../models/response/ecommerce/products/products_response.dart';
 
 part 'api_services.g.dart';
 
@@ -20,4 +22,11 @@ abstract class ApiServices {
 
   @POST(NetworkConstants.signUpApi)
   Future<AuthResponse> signUp(@Body() SignUpRequest request);
+
+  @GET(NetworkConstants.productsApi)
+  Future<List<ProductsResponse>> getProducts(
+    @Query('categoryId') String? categoryId,
+  );
+  @GET(NetworkConstants.categoriesApi)
+  Future<List<CategoriesResponse>> getCategories();
 }
