@@ -77,13 +77,13 @@ class _ApiServices implements ApiServices {
   }
 
   @override
-  Future<List<ProductsResponse>> getProducts(String? categoryId) async {
+  Future<ProductsResponse> getProducts(String? categoryId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'categoryId': categoryId};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<ProductsResponse>>(
+    final _options = _setStreamType<ProductsResponse>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -93,14 +93,10 @@ class _ApiServices implements ApiServices {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<ProductsResponse> _value;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ProductsResponse _value;
     try {
-      _value = _result.data!
-          .map(
-            (dynamic i) => ProductsResponse.fromJson(i as Map<String, dynamic>),
-          )
-          .toList();
+      _value = ProductsResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -109,12 +105,12 @@ class _ApiServices implements ApiServices {
   }
 
   @override
-  Future<List<CategoriesResponse>> getCategories() async {
+  Future<CategoriesResponse> getCategories() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<CategoriesResponse>>(
+    final _options = _setStreamType<CategoriesResponse>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -124,15 +120,10 @@ class _ApiServices implements ApiServices {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<CategoriesResponse> _value;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late CategoriesResponse _value;
     try {
-      _value = _result.data!
-          .map(
-            (dynamic i) =>
-                CategoriesResponse.fromJson(i as Map<String, dynamic>),
-          )
-          .toList();
+      _value = CategoriesResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

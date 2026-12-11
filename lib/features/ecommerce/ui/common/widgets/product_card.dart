@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../core/assets/app_vectors.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_theme.dart';
+import '../../../../../core/assets/app_vectors.dart';
+import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_theme.dart';
 
 /// A reusable product grid card with cart/wishlist actions, pricing, and rating.
 class ProductCard extends StatelessWidget {
@@ -24,9 +24,9 @@ class ProductCard extends StatelessWidget {
 
   final String title;
   final String subtitle;
-  final String price;
-  final String? oldPrice;
-  final String rating;
+  final int price;
+  final int? oldPrice;
+  final double rating;
   final String? imageAsset;
   final bool isFavorite;
   final bool isInCart;
@@ -68,7 +68,7 @@ class ProductCard extends StatelessWidget {
                         fit: StackFit.expand,
                         children: [
                           if (imageAsset != null)
-                            Image.asset(imageAsset!, fit: BoxFit.cover)
+                            Image.network(imageAsset!, fit: BoxFit.cover)
                           else
                             // Temporary placeholder until product image assets are added.
                             Container(
@@ -145,7 +145,7 @@ class ProductCard extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            price,
+                            "$price",
                             style: textTheme.bodySmall?.copyWith(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -153,7 +153,7 @@ class ProductCard extends StatelessWidget {
                           ),
                           if (oldPrice != null)
                             Text(
-                              oldPrice!,
+                              "${oldPrice!}",
                               style: textTheme.bodySmall?.copyWith(
                                 fontSize: 10,
                                 color: AppColors.onPrimary.withValues(
@@ -173,7 +173,7 @@ class ProductCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          rating,
+                          "$rating",
                           style: textTheme.bodySmall?.copyWith(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w500,

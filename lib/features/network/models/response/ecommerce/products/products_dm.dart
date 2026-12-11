@@ -59,7 +59,7 @@ class ProductsDm {
         ? CategoryDm.fromJson(json['category'])
         : null;
     brand = json['brand'] != null ? CategoryDm.fromJson(json['brand']) : null;
-    ratingsAverage = json['ratingsAverage'];
+    ratingsAverage = json['ratingsAverage']?.toDouble();
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     id = json['id'];

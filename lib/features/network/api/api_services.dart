@@ -24,9 +24,7 @@ abstract class ApiServices {
   Future<AuthResponse> signUp(@Body() SignUpRequest request);
 
   @GET(NetworkConstants.productsApi)
-  Future<List<ProductsResponse>> getProducts(
-    @Query('categoryId') String? categoryId,
-  );
+  Future<ProductsResponse> getProducts(@Query('categoryId') String? categoryId);
   @GET(NetworkConstants.categoriesApi)
-  Future<List<CategoriesResponse>> getCategories();
+  Future<CategoriesResponse> getCategories();
 }

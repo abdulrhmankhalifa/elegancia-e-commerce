@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_new
+
 import '../categories/category_dm.dart';
 import '../common/metadata.dart';
 
@@ -23,9 +25,9 @@ class CategoriesResponse {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['results'] = this.results;
-    if (this.metadata != null) {
-      data['metadata'] = this.metadata!.toJson();
+    data['results'] = results;
+    if (metadata != null) {
+      data['metadata'] = metadata!.toJson();
     }
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();

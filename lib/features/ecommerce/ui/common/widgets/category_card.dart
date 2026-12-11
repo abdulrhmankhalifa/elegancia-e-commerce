@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../core/assets/app_vectors.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_theme.dart';
+import '../../../../../core/assets/app_vectors.dart';
+import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_theme.dart';
 
 /// A reusable categories preview card with a portrait image container and label.
 class CategoryCard extends StatelessWidget {
@@ -37,7 +37,7 @@ class CategoryCard extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),
                 child: imageAsset != null
-                    ? Image.asset(imageAsset!, fit: BoxFit.cover)
+                    ? Image.network(imageAsset!, fit: BoxFit.cover)
                     // Temporary placeholder until category image assets are added.
                     : Container(
                         color: AppColors.inputFill,
