@@ -1,9 +1,8 @@
-import 'package:elegancia/features/ecommerce/tabs/categories/ui/view/categories_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../core/assets/app_vectors.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../../core/assets/app_vectors.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../tabs/categories/ui/view/categories_screen.dart';
 import '../tabs/home/ui/view/home_screen.dart';
 import '../tabs/profile/ui/view/profile_screen.dart';
 import '../tabs/wishlist/wishlist_screen.dart';

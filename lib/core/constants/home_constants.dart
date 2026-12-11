@@ -27,13 +27,6 @@ abstract final class HomeConstants {
     ),
   ];
 
-  static const List<MockCategoryItem> categories = [
-    MockCategoryItem(id: 'women', title: 'Women'),
-    MockCategoryItem(id: 'men', title: 'Men'),
-    MockCategoryItem(id: 'shoes', title: 'Shoes'),
-    MockCategoryItem(id: 'accessories', title: 'Accessories'),
-  ];
-
   static const List<MockProductItem> selectedProducts = [
     MockProductItem(
       id: 'p1',
