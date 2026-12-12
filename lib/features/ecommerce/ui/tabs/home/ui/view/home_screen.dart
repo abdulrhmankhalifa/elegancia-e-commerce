@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     cubit.getCategories();
-    cubit.getProducts();
+    cubit.getProducts(null);
     _bannerController = PageController(
       initialPage: _initialBannerPage,
       viewportFraction: 0.78,
@@ -230,7 +230,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: categories[i].name,
                     imageAsset: categories[i].image,
                     width: categoryWidth,
-                    onTap: () {},
+                    onTap: () {
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => BlocProvider(
+                      //       create: (context) =>
+                      //           getIt<HomeCubit>()
+                      //             ..getProductsScreen(categories[i].id),
+                      //       child: ProductsScreen(
+                      //
+                      //
+                      //       ),
+                      //     ),
+                      //   ),
+                      // );
+                    },
                   ),
                 ],
               ],

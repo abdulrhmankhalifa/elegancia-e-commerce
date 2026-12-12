@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 
 import '../mapper/category_mapper.dart';
 import '../mapper/product_mapper.dart';
-import 'data_sources/home_remote_data_source.dart';
+import 'data_sources/home_remote_data_source/home_remote_data_source.dart';
 
 @Injectable(as: HomeRepository)
 class HomeRepositoryImpl extends HomeRepository {

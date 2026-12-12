@@ -37,18 +37,31 @@ import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
 import '../../features/auth/sign_up/ui/view_model/sign_up_cubit.dart' as _i435;
 import '../../features/ecommerce/data/mapper/category_mapper.dart' as _i88;
 import '../../features/ecommerce/data/mapper/product_mapper.dart' as _i362;
-import '../../features/ecommerce/data/repository/data_sources/home_remote_data_source.dart'
-    as _i226;
-import '../../features/ecommerce/data/repository/data_sources/home_remote_data_source_impl.dart'
-    as _i1058;
+import '../../features/ecommerce/data/mapper/sub_category_mapper.dart' as _i363;
+import '../../features/ecommerce/data/repository/data_sources/home_remote_data_source/home_remote_data_source.dart'
+    as _i481;
+import '../../features/ecommerce/data/repository/data_sources/home_remote_data_source/home_remote_data_source_impl.dart'
+    as _i610;
+import '../../features/ecommerce/data/repository/data_sources/sub_category_remote_data_source/sub_category_remote_data_source.dart'
+    as _i541;
+import '../../features/ecommerce/data/repository/data_sources/sub_category_remote_data_source/sub_category_remote_data_source_impl.dart'
+    as _i539;
 import '../../features/ecommerce/data/repository/home_repository_impl.dart'
     as _i188;
+import '../../features/ecommerce/data/repository/sub_category_repository_impl.dart'
+    as _i804;
 import '../../features/ecommerce/domain/repository/home_repository.dart'
     as _i99;
+import '../../features/ecommerce/domain/repository/sub_category_repository.dart'
+    as _i158;
 import '../../features/ecommerce/domain/usecases/get_categories_usecase.dart'
     as _i1059;
 import '../../features/ecommerce/domain/usecases/get_products_usecase.dart'
     as _i176;
+import '../../features/ecommerce/domain/usecases/get_sub_category_usecase.dart'
+    as _i303;
+import '../../features/ecommerce/ui/sub_category/ui/view_model/sub_category_cubit.dart'
+    as _i831;
 import '../../features/ecommerce/ui/tabs/categories/ui/view_model/category_cubit.dart'
     as _i114;
 import '../../features/ecommerce/ui/tabs/home/ui/view_model/home_cubit.dart'
@@ -68,44 +81,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i361.Dio>(() => networkModule.dio);
     gh.factory<_i88.CategoryMapper>(() => _i88.CategoryMapper());
     gh.factory<_i362.ProductMapper>(() => _i362.ProductMapper());
+    gh.factory<_i363.SubCategoryMapper>(() => _i363.SubCategoryMapper());
     gh.singleton<_i702.SharedPrefUtils>(() => _i702.SharedPrefUtils());
     gh.factory<_i392.ApiServices>(() => _i392.ApiServices(gh<_i361.Dio>()));
+    gh.factory<_i481.HomeRemoteDataSource>(
+      () => _i610.HomeRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
     gh.factory<_i28.SignUpRemoteDataSource>(
       () => _i503.SignUpRemoteDataSourceImpl(gh<_i392.ApiServices>()),
     );
-    gh.factory<_i226.HomeRemoteDataSource>(
-      () => _i1058.HomeRemoteDataSourceImpl(gh<_i392.ApiServices>()),
-    );
-    gh.factory<_i520.LoginRemoteDataSource>(
-      () => _i1060.LoginRemoteDataSourceImpl(gh<_i392.ApiServices>()),
-    );
-    gh.factory<_i354.LoginRepository>(
-      () => _i823.LoginRepositoryImpl(
-        gh<_i520.LoginRemoteDataSource>(),
-        gh<_i702.SharedPrefUtils>(),
-      ),
-    );
-    gh.factory<_i988.SignUpRepository>(
-      () => _i790.SignUpRepositoryImpl(gh<_i28.SignUpRemoteDataSource>()),
-    );
-    gh.factory<_i817.LoginUsecase>(
-      () => _i817.LoginUsecase(gh<_i354.LoginRepository>()),
-    );
     gh.factory<_i99.HomeRepository>(
       () => _i188.HomeRepositoryImpl(
-        gh<_i226.HomeRemoteDataSource>(),
+        gh<_i481.HomeRemoteDataSource>(),
         gh<_i88.CategoryMapper>(),
         gh<_i362.ProductMapper>(),
       ),
-    );
-    gh.factory<_i775.SignUpUsecase>(
-      () => _i775.SignUpUsecase(gh<_i988.SignUpRepository>()),
-    );
-    gh.factory<_i435.SignUpCubit>(
-      () => _i435.SignUpCubit(gh<_i775.SignUpUsecase>()),
-    );
-    gh.factory<_i119.LoginCubit>(
-      () => _i119.LoginCubit(gh<_i817.LoginUsecase>()),
     );
     gh.factory<_i1059.GetCategoriesUsecase>(
       () => _i1059.GetCategoriesUsecase(gh<_i99.HomeRepository>()),
@@ -119,8 +109,47 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i176.GetProductsUsecase>(),
       ),
     );
+    gh.factory<_i520.LoginRemoteDataSource>(
+      () => _i1060.LoginRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
+    gh.factory<_i354.LoginRepository>(
+      () => _i823.LoginRepositoryImpl(
+        gh<_i520.LoginRemoteDataSource>(),
+        gh<_i702.SharedPrefUtils>(),
+      ),
+    );
+    gh.factory<_i541.SubCategoryRemoteDataSource>(
+      () => _i539.SubCategoryRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
     gh.factory<_i114.CategoryCubit>(
       () => _i114.CategoryCubit(gh<_i1059.GetCategoriesUsecase>()),
+    );
+    gh.factory<_i158.SubCategoryRepository>(
+      () => _i804.SubCategoryRepositoryImpl(
+        gh<_i541.SubCategoryRemoteDataSource>(),
+        gh<_i363.SubCategoryMapper>(),
+      ),
+    );
+    gh.factory<_i988.SignUpRepository>(
+      () => _i790.SignUpRepositoryImpl(gh<_i28.SignUpRemoteDataSource>()),
+    );
+    gh.factory<_i303.GetSubCategoryUsecase>(
+      () => _i303.GetSubCategoryUsecase(gh<_i158.SubCategoryRepository>()),
+    );
+    gh.factory<_i817.LoginUsecase>(
+      () => _i817.LoginUsecase(gh<_i354.LoginRepository>()),
+    );
+    gh.factory<_i831.SubCategoryCubit>(
+      () => _i831.SubCategoryCubit(gh<_i303.GetSubCategoryUsecase>()),
+    );
+    gh.factory<_i775.SignUpUsecase>(
+      () => _i775.SignUpUsecase(gh<_i988.SignUpRepository>()),
+    );
+    gh.factory<_i435.SignUpCubit>(
+      () => _i435.SignUpCubit(gh<_i775.SignUpUsecase>()),
+    );
+    gh.factory<_i119.LoginCubit>(
+      () => _i119.LoginCubit(gh<_i817.LoginUsecase>()),
     );
     return this;
   }

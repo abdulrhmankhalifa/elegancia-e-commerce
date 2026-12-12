@@ -27,4 +27,9 @@ abstract class ApiServices {
   Future<ProductsResponse> getProducts(@Query('categoryId') String? categoryId);
   @GET(NetworkConstants.categoriesApi)
   Future<CategoriesResponse> getCategories();
+
+  @GET(NetworkConstants.subCategoriesApi)
+  Future<CategoriesResponse> getSubCategories(
+    @Path('categoryId') String? categoryId,
+  );
 }
