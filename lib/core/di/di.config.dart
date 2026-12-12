@@ -35,6 +35,22 @@ import '../../features/auth/sign_up/domain/repository/sign_up_repository.dart'
 import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
     as _i775;
 import '../../features/auth/sign_up/ui/view_model/sign_up_cubit.dart' as _i435;
+import '../../features/ecommerce/data/mapper/category_mapper.dart' as _i88;
+import '../../features/ecommerce/data/mapper/product_mapper.dart' as _i362;
+import '../../features/ecommerce/data/repository/data_sources/home_remote_data_source.dart'
+    as _i226;
+import '../../features/ecommerce/data/repository/data_sources/home_remote_data_source_impl.dart'
+    as _i1058;
+import '../../features/ecommerce/data/repository/home_repository_impl.dart'
+    as _i188;
+import '../../features/ecommerce/domain/repository/home_repository.dart'
+    as _i99;
+import '../../features/ecommerce/domain/usecases/get_categories_usecase.dart'
+    as _i1059;
+import '../../features/ecommerce/domain/usecases/get_products_usecase.dart'
+    as _i176;
+import '../../features/ecommerce/ui/tabs/home/ui/view_model/home_cubit.dart'
+    as _i82;
 import '../../features/network/api/api_services.dart' as _i392;
 import '../shared_pref/shared_pref_utils.dart' as _i702;
 import 'network_module.dart' as _i567;
@@ -48,10 +64,15 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final networkModule = _$NetworkModule();
     gh.factory<_i361.Dio>(() => networkModule.dio);
+    gh.factory<_i88.CategoryMapper>(() => _i88.CategoryMapper());
+    gh.factory<_i362.ProductMapper>(() => _i362.ProductMapper());
     gh.singleton<_i702.SharedPrefUtils>(() => _i702.SharedPrefUtils());
     gh.factory<_i392.ApiServices>(() => _i392.ApiServices(gh<_i361.Dio>()));
     gh.factory<_i28.SignUpRemoteDataSource>(
       () => _i503.SignUpRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
+    gh.factory<_i226.HomeRemoteDataSource>(
+      () => _i1058.HomeRemoteDataSourceImpl(gh<_i392.ApiServices>()),
     );
     gh.factory<_i520.LoginRemoteDataSource>(
       () => _i1060.LoginRemoteDataSourceImpl(gh<_i392.ApiServices>()),
@@ -68,6 +89,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i817.LoginUsecase>(
       () => _i817.LoginUsecase(gh<_i354.LoginRepository>()),
     );
+    gh.factory<_i99.HomeRepository>(
+      () => _i188.HomeRepositoryImpl(
+        gh<_i226.HomeRemoteDataSource>(),
+        gh<_i88.CategoryMapper>(),
+        gh<_i362.ProductMapper>(),
+      ),
+    );
     gh.factory<_i775.SignUpUsecase>(
       () => _i775.SignUpUsecase(gh<_i988.SignUpRepository>()),
     );
@@ -76,6 +104,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i119.LoginCubit>(
       () => _i119.LoginCubit(gh<_i817.LoginUsecase>()),
+    );
+    gh.factory<_i1059.GetCategoriesUsecase>(
+      () => _i1059.GetCategoriesUsecase(gh<_i99.HomeRepository>()),
+    );
+    gh.factory<_i176.GetProductsUsecase>(
+      () => _i176.GetProductsUsecase(gh<_i99.HomeRepository>()),
+    );
+    gh.factory<_i82.HomeCubit>(
+      () => _i82.HomeCubit(
+        gh<_i1059.GetCategoriesUsecase>(),
+        gh<_i176.GetProductsUsecase>(),
+      ),
     );
     return this;
   }

@@ -1,12 +1,12 @@
 import 'package:elegancia/features/auth/sign_up/ui/view/sign_up_screen.dart';
-import 'package:elegancia/features/ecommerce/main_tabs/main_tabs_screen.dart';
-import 'package:elegancia/features/ecommerce/tabs/categories/ui/view/categories_screen.dart';
-import 'package:elegancia/features/ecommerce/tabs/home/ui/view/home_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/auth/login/ui/view/login_screen.dart';
-import '../../features/ecommerce/tabs/profile/ui/view/profile_screen.dart';
-import '../../features/ecommerce/tabs/wishlist/wishlist_screen.dart';
+import '../../features/ecommerce/ui/main_tabs/main_tabs_screen.dart';
+import '../../features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart';
+import '../../features/ecommerce/ui/tabs/home/ui/view/home_screen.dart';
+import '../../features/ecommerce/ui/tabs/profile/ui/view/profile_screen.dart';
+import '../../features/ecommerce/ui/tabs/wishlist/wishlist_screen.dart';
 
 abstract final class AppRouter {
   static MaterialPageRoute get login =>

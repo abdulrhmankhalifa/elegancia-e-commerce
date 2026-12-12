@@ -26,48 +26,6 @@ abstract final class HomeConstants {
       accentColor: Color(0xFFB59378),
     ),
   ];
-
-  static const List<MockCategoryItem> categories = [
-    MockCategoryItem(id: 'women', title: 'Women'),
-    MockCategoryItem(id: 'men', title: 'Men'),
-    MockCategoryItem(id: 'shoes', title: 'Shoes'),
-    MockCategoryItem(id: 'accessories', title: 'Accessories'),
-  ];
-
-  static const List<MockProductItem> selectedProducts = [
-    MockProductItem(
-      id: 'p1',
-      title: 'Woman Brown Long Sleeve Tunic',
-      subtitle: 'LT.CAMEL',
-      price: '1299 EGP',
-      oldPrice: '1500 EGP',
-      rating: '4.5',
-    ),
-    MockProductItem(
-      id: 'p2',
-      title: 'Woman Brown Long Sleeve Tunic',
-      subtitle: 'LT.CAMEL',
-      price: '1299 EGP',
-      oldPrice: '1500 EGP',
-      rating: '4.5',
-    ),
-    MockProductItem(
-      id: 'p3',
-      title: 'Woman Brown Long Sleeve Tunic',
-      subtitle: 'LT.CAMEL',
-      price: '1299 EGP',
-      oldPrice: '1500 EGP',
-      rating: '4.5',
-    ),
-    MockProductItem(
-      id: 'p4',
-      title: 'Woman Brown Long Sleeve Tunic',
-      subtitle: 'LT.CAMEL',
-      price: '1299 EGP',
-      oldPrice: '1500 EGP',
-      rating: '4.5',
-    ),
-  ];
 }
 
 class MockBannerItem {
@@ -95,25 +53,5 @@ class MockCategoryItem {
 
   final String id;
   final String title;
-  final String? imageAsset;
-}
-
-class MockProductItem {
-  const MockProductItem({
-    required this.id,
-    required this.title,
-    required this.subtitle,
-    required this.price,
-    this.oldPrice,
-    required this.rating,
-    this.imageAsset,
-  });
-
-  final String id;
-  final String title;
-  final String subtitle;
-  final String price;
-  final String? oldPrice;
-  final String rating;
   final String? imageAsset;
 }
