@@ -66,14 +66,21 @@ lib/
     │       │   └── widgets/
     │       │       ├── app_search_bar.dart
     │       │       ├── category_card.dart
-    │       │       └── product_card.dart
+    │       │       ├── product_card.dart
+    │       │       ├── product_shimmer_widget.dart
+    │       │       ├── shimmer_widget.dart
+    │       │       └── top_bar_widget.dart
     │       ├── main_tabs/
     │       │   └── main_tabs_screen.dart
     │       └── tabs/
     │           ├── categories/
     │           │   └── ui/
-    │           │       └── view/
-    │           │           └── categories_screen.dart
+    │           │       ├── view/
+    │           │       │   ├── categories_screen.dart
+    │           │       │   └── sub_category_screen.dart
+    │           │       └── view_model/
+    │           │           ├── category_cubit.dart
+    │           │           └── category_state.dart
     │           ├── home/
     │           │   └── ui/
     │           │       ├── view/

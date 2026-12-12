@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../../core/constants/home_constants.dart';
+import '../../../../../../../core/di/di.dart';
 import '../../../../../../../core/theme/app_colors.dart';
-import '../../../../../domain/entity/category.dart';
 import '../../../../common/widgets/app_search_bar.dart';
 import '../../../../common/widgets/category_card.dart';
 import '../../../../common/widgets/shimmer_widget.dart';
 import '../../../../common/widgets/top_bar_widget.dart';
+import '../../../../sub_category/ui/view/sub_category_screen.dart';
+import '../../../../sub_category/ui/view_model/sub_category_cubit.dart';
 import '../view_model/category_cubit.dart';
 import '../view_model/category_state.dart';
 
 class CategoriesScreen extends StatefulWidget {
-  final List<Category>? categories;
-  const CategoriesScreen({super.key, this.categories});
+  const CategoriesScreen({super.key});
 
   @override
   State<CategoriesScreen> createState() => _CategoriesScreenState();
@@ -88,7 +89,21 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                   title: category.name,
                                   width: cardWidth,
                                   imageAsset: category.image,
-                                  onTap: () {},
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => BlocProvider(
+                                          create: (context) =>
+                                              getIt<SubCategoryCubit>()
+                                                ..getSubCategories(category.id),
+                                          child: SubCategoryScreen(
+                                            categoryName: category.name,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                             ],
                           ),

@@ -32,7 +32,7 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<void> getProducts() async {
+  Future<void> getProducts(String? categoryId) async {
     emit(state.copyWith(productsApi: BaseStates.loading()));
     var apiResult = await _getProductsUsecase.call();
     if (apiResult.isSuccess) {

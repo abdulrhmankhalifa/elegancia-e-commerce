@@ -7,7 +7,8 @@
 | Create Account Screen | UI Implemented | `lib/features/auth/create_account/ui/view/create_account_screen.dart` | `CustomTextField`, `PrimaryButton`, `CreateAccountFooter` | Matches Figma Create Account screenshot; local password & confirm-password visibility toggles; UI-only (no API or navigation wiring). |
 | Main Tabs Screen | UI Implemented | `lib/features/ecommerce/ui/main_tabs/main_tabs_screen.dart` | None | Hosts the 4-tab SVG bottom navigation bar (`Home`, `Categories`, `Wishlist`, `Profile`) with `HomeScreen`, `CategoriesScreen`, `WishlistScreen`, and `ProfileScreen`. |
 | Home Screen | UI Implemented + Cubit Wired | `lib/features/ecommerce/ui/tabs/home/ui/view/home_screen.dart` | `AppSearchBar`, `CategoryCard`, `ProductCard` | Wired to `HomeCubit` for categories & products; banner carousel uses `HomeConstants.banners` placeholders. |
-| Categories Screen | UI Implemented (Mock Data + Placeholders) | `lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart` | `AppSearchBar`, `CategoryCard` | Matches Figma Category Screen screenshot with top bar, search bar (local mock filtering), and 2-column (3 on tablet) category grid using `CategoryCard` placeholders. |
+| Categories Screen | UI Implemented + Cubit Wired | `lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart` | `TopBarWidget`, `AppSearchBar`, `CategoryCard`, `AppShimmer` | Wired to `CategoryCubit` for categories API; card tap navigation pending. |
+| Sub Category Screen | UI Implemented (Mock Data + Placeholders) | `lib/features/ecommerce/ui/tabs/categories/ui/view/sub_category_screen.dart` | `CategoryCard` | Matches Figma Sub Category screenshot (`Men` header + divider, 3-column grid on phones / 4 on tablets, bottom nav bar) using `CategoryCard` placeholders. |
 
 ## Remaining UI Work
 - Wishlist tab, Profile tab, Cart, Search, Product Details, and Forgot Password screens pending Figma screenshots.

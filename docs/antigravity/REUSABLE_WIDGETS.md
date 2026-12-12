@@ -74,6 +74,7 @@
 - **Used In:**
   - `lib/features/ecommerce/ui/tabs/home/ui/view/home_screen.dart`
   - `lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart`
+  - `lib/features/ecommerce/ui/tabs/categories/ui/view/sub_category_screen.dart`
 
 ## 6. `ProductCard`
 - **File Location:** `lib/features/ecommerce/ui/common/widgets/product_card.dart`
