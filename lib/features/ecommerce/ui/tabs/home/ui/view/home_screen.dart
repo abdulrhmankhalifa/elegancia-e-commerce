@@ -1,9 +1,7 @@
+import 'package:elegancia/features/ecommerce/ui/common/widgets/top_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 
-import '../../../../../../../core/assets/app_images.dart';
-import '../../../../../../../core/assets/app_vectors.dart';
 import '../../../../../../../core/constants/home_constants.dart';
 import '../../../../../../../core/di/di.dart';
 import '../../../../../../../core/theme/app_colors.dart';
@@ -79,7 +77,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _buildTopBar(horizontalPadding, logoWidth),
+                    TopBarWidget(
+                      horizontalPadding: horizontalPadding,
+                      logoWidth: logoWidth,
+                    ),
                     const SizedBox(height: 12),
                     Padding(
                       padding: EdgeInsets.symmetric(
@@ -122,26 +123,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildTopBar(double horizontalPadding, double logoWidth) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Image.asset(
-            AppImages.appWordLogo,
-            width: logoWidth,
-            fit: BoxFit.contain,
-          ),
-          InkWell(
-            onTap: () {},
-            child: SvgPicture.asset(AppVectors.cart, width: 30, height: 30),
-          ),
-        ],
       ),
     );
   }

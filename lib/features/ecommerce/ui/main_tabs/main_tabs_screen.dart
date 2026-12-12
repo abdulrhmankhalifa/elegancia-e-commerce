@@ -1,6 +1,10 @@
+import 'package:elegancia/features/ecommerce/ui/tabs/categories/ui/view_model/category_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../../core/assets/app_vectors.dart';
+import '../../../../core/di/di.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../tabs/categories/ui/view/categories_screen.dart';
 import '../tabs/home/ui/view/home_screen.dart';
@@ -32,7 +36,10 @@ class _MainTabsScreenState extends State<MainTabsScreen> {
         index: _selectedIndex,
         children: [
           HomeScreen(onAllCategoriesTap: () => _onSelectTab(1)),
-          CategoriesScreen(),
+          BlocProvider(
+            create: (context) => getIt<CategoryCubit>()..getCategories(),
+            child: CategoriesScreen(),
+          ),
           WishlistScreen(),
           ProfileScreen(),
         ],
