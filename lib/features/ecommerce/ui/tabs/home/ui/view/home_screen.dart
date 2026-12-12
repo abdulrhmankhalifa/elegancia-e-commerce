@@ -11,6 +11,7 @@ import '../../../../common/widgets/category_card.dart';
 import '../../../../common/widgets/product_card.dart';
 import '../../../../common/widgets/product_shimmer_widget.dart';
 import '../../../../common/widgets/shimmer_widget.dart';
+import '../../../../products/products_screen.dart';
 import '../view_model/home_cubit.dart';
 import '../view_model/home_state.dart';
 
@@ -231,20 +232,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     imageAsset: categories[i].image,
                     width: categoryWidth,
                     onTap: () {
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => BlocProvider(
-                      //       create: (context) =>
-                      //           getIt<HomeCubit>()
-                      //             ..getProductsScreen(categories[i].id),
-                      //       child: ProductsScreen(
-                      //
-                      //
-                      //       ),
-                      //     ),
-                      //   ),
-                      // );
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => BlocProvider(
+                            create: (context) =>
+                                getIt<HomeCubit>()
+                                  ..getProducts(categories[i].id),
+                            child: ProductsScreen(
+                              categoryName: categories[i].name,
+                            ),
+                          ),
+                        ),
+                      );
                     },
                   ),
                 ],
