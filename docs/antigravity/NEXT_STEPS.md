@@ -1,12 +1,12 @@
 # Next Steps
 
-- **Current Project Status:** Splash, Login, Create Account, Main Tabs bottom navigation shell, and Home Screen UIs are implemented and documented under `docs/antigravity/`.
-- **Last Completed Task:** Home Screen and Main Tabs bottom navigation bar UI implementation (`lib/features/ecommerce/tabs/home/ui/view/home_screen.dart`, `lib/features/ecommerce/main_tabs/main_tabs_screen.dart`).
-- **Next Recommended Task:** Implement the next tab or flow screen (e.g., Categories, Wishlist, Profile, Cart, or Product Details) once the Figma screenshot is provided, or supply exported banner/category/product assets for `assets/images/`.
+- **Current Project Status:** Splash, Login, Create Account, Main Tabs bottom navigation shell, Home Screen, and Category Screen UIs are implemented and documented under `docs/antigravity/`.
+- **Last Completed Task:** Category Screen UI implementation (`lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart`).
+- **Next Recommended Task:** Implement the next tab or flow screen (e.g., Wishlist, Profile, Cart, or Product Details) once the Figma screenshot is provided, or wire `CategoriesScreen` to `HomeCubit` / categories API if desired.
 - **Unfinished Work:**
-  - Promo banners, category cards, and product cards currently render temporary visual placeholders until exported image assets are added to `assets/images/` and wired via `HomeConstants`.
-  - Categories, Wishlist, and Profile tabs in `MainTabsScreen` display simple placeholder screens.
-  - Cart icon, search submission, category tap, and product tap callbacks are UI-only placeholders.
+  - `CategoriesScreen` currently displays static mock categories (`Women`, `Men`, `Music`, `Home`) with `CategoryCard` placeholders (`imageAsset: null`).
+  - Cart icon and category card tap callbacks on `CategoriesScreen` are UI-only placeholders.
+  - `WishlistScreen` and `ProfileScreen` in `MainTabsScreen` remain stub placeholders.
 - **Notes to Continue:**
   - Read `docs/antigravity/` before starting the next screen.
-  - Reuse `AppSearchBar`, `CategoryCard`, and `ProductCard` from `lib/features/ecommerce/common/widgets/` across upcoming e-commerce screens.
+  - Reuse `AppSearchBar`, `CategoryCard`, and `ProductCard` from `lib/features/ecommerce/ui/common/widgets/`.

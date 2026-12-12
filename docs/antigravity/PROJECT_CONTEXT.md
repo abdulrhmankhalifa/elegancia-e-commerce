@@ -2,7 +2,7 @@
 
 ## Architecture
 - **Pattern:** Feature-first Clean Architecture (`data` / `domain` / `ui`) combined with a `core` layer.
-- **State Management:** `flutter_bloc` (Cubit pattern, e.g., `LoginCubit` + `LoginState` wrapping `BaseStates<T>` in `lib/features/common/base_states.dart`).
+- **State Management:** `flutter_bloc` (Cubit pattern, e.g., `LoginCubit` + `LoginState`, `HomeCubit` + `HomeState` wrapping `BaseStates<T>` in `lib/features/common/base_states.dart`).
 - **Dependency Injection:** `get_it` + `injectable` (`lib/core/di/di.dart`, generated `di.config.dart`, `network_module.dart`).
 - **Navigation:** `MaterialPageRoute` factory getters in `lib/core/routes/app_router.dart`.
 - **Networking:** `dio`, `pretty_dio_logger`, `retrofit`, `json_annotation` under `lib/features/network/` and `lib/core/constants/network_constants.dart`.
@@ -54,18 +54,39 @@ lib/
     │       ├── custom_text_field.dart
     │       └── primary_button.dart
     ├── ecommerce/
-    │   ├── common/
-    │   │   └── widgets/
-    │   │       ├── app_search_bar.dart
-    │   │       ├── category_card.dart
-    │   │       └── product_card.dart
-    │   ├── main_tabs/
-    │   │   └── main_tabs_screen.dart
-    │   └── tabs/
-    │       └── home/
-    │           └── ui/
-    │               └── view/
-    │                   └── home_screen.dart
+    │   ├── data/
+    │   │   ├── mapper/
+    │   │   └── repository/
+    │   ├── domain/
+    │   │   ├── entity/
+    │   │   ├── repository/
+    │   │   └── usecases/
+    │   └── ui/
+    │       ├── common/
+    │       │   └── widgets/
+    │       │       ├── app_search_bar.dart
+    │       │       ├── category_card.dart
+    │       │       └── product_card.dart
+    │       ├── main_tabs/
+    │       │   └── main_tabs_screen.dart
+    │       └── tabs/
+    │           ├── categories/
+    │           │   └── ui/
+    │           │       └── view/
+    │           │           └── categories_screen.dart
+    │           ├── home/
+    │           │   └── ui/
+    │           │       ├── view/
+    │           │       │   └── home_screen.dart
+    │           │       └── view_model/
+    │           │           ├── home_cubit.dart
+    │           │           └── home_state.dart
+    │           ├── profile/
+    │           │   └── ui/
+    │           │       └── view/
+    │           │           └── profile_screen.dart
+    │           └── wishlist/
+    │               └── wishlist_screen.dart
     ├── network/
     │   ├── api/
     │   ├── models/
@@ -87,12 +108,12 @@ lib/
   - Note: `lib/main.dart` currently mounts `MaterialApp` without `theme: AppTheme.lightTheme`, so screens explicitly set `backgroundColor: AppColors.primary` and read styles from `AppTheme.lightTheme.textTheme`.
 - **Assets:**
   - Images (`lib/core/assets/app_images.dart`): `appLogo` (`assets/images/elegancia_app_logo.png`), `appWordLogo` (`assets/images/elegancia_word_logo.png`).
-  - Vectors (`lib/core/assets/app_vectors.dart`): `passwordClosedEye` (`assets/vectors/password_closed_eye.svg`), `passwordOpenEye` (`assets/vectors/password_open_eye.svg`).
+  - Vectors (`lib/core/assets/app_vectors.dart`): `passwordClosedEye`, `passwordOpenEye`, `addToCart`, `favorite`, `inFavorite`, `inCart`, `cart`, `search`, `categoryTab`, `homeTab`, `profileTab`, `wishlistTab`, `shoppingBag`, `clotheHanger`, `star`.
 
 ## Shared Widgets Location
 - General shared widgets: `lib/features/common/widgets/`
 - Auth shared widgets: `lib/features/auth/common/widgets/`
-- E-commerce shared widgets: `lib/features/ecommerce/common/widgets/`
+- E-commerce shared widgets: `lib/features/ecommerce/ui/common/widgets/`
 
 ## Implementation Conventions
 - Keep UI decoupled from API/business logic unless explicitly requested.

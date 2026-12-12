@@ -49,6 +49,8 @@ import '../../features/ecommerce/domain/usecases/get_categories_usecase.dart'
     as _i1059;
 import '../../features/ecommerce/domain/usecases/get_products_usecase.dart'
     as _i176;
+import '../../features/ecommerce/ui/tabs/categories/ui/view_model/category_cubit.dart'
+    as _i114;
 import '../../features/ecommerce/ui/tabs/home/ui/view_model/home_cubit.dart'
     as _i82;
 import '../../features/network/api/api_services.dart' as _i392;
@@ -116,6 +118,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1059.GetCategoriesUsecase>(),
         gh<_i176.GetProductsUsecase>(),
       ),
+    );
+    gh.factory<_i114.CategoryCubit>(
+      () => _i114.CategoryCubit(gh<_i1059.GetCategoriesUsecase>()),
     );
     return this;
   }
