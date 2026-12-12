@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../../../core/assets/app_vectors.dart';
 import '../../../../../../core/theme/app_colors.dart';
 import '../../../../../../core/theme/app_theme.dart';
 import '../../../common/widgets/category_card.dart';
@@ -110,7 +108,6 @@ class SubCategoryScreen extends StatelessWidget {
           },
         ),
       ),
-      bottomNavigationBar: const _SubCategoryBottomBar(),
     );
   }
 
@@ -155,57 +152,6 @@ class SubCategoryScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const Divider(height: 1, thickness: 1.2, color: AppColors.onPrimary),
         ],
-      ),
-    );
-  }
-}
-
-class _SubCategoryBottomBar extends StatelessWidget {
-  const _SubCategoryBottomBar();
-
-  static const List<({String icon, String label})> _items = [
-    (icon: AppVectors.homeTab, label: 'Home'),
-    (icon: AppVectors.categoryTab, label: 'Categories'),
-    (icon: AppVectors.wishlistTab, label: 'Wishlist'),
-    (icon: AppVectors.profileTab, label: 'Profile'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return ColoredBox(
-      color: AppColors.onPrimary,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 58,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(_items.length, (index) {
-              final item = _items[index];
-
-              return Expanded(
-                child: Semantics(
-                  label: item.label,
-                  selected: index == 1,
-                  button: true,
-                  child: InkWell(
-                    onTap: () {},
-                    child: SizedBox(
-                      height: 58,
-                      child: Center(
-                        child: SvgPicture.asset(
-                          item.icon,
-                          width: 24,
-                          height: 24,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }),
-          ),
-        ),
       ),
     );
   }
