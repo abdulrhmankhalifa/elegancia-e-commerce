@@ -11,6 +11,8 @@ import '../../../../../../../core/theme/app_theme.dart';
 import '../../../../common/widgets/app_search_bar.dart';
 import '../../../../common/widgets/category_card.dart';
 import '../../../../common/widgets/product_card.dart';
+import '../../../../common/widgets/product_shimmer_widget.dart';
+import '../../../../common/widgets/shimmer_widget.dart';
 import '../view_model/home_cubit.dart';
 import '../view_model/home_state.dart';
 
@@ -254,27 +256,24 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         } else {
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var i = 0; i < 5; i++) ...[
-                  if (i > 0) const SizedBox(width: 12),
-                  SizedBox(
-                    width: categoryWidth,
-                    child: AspectRatio(
-                      aspectRatio: 0.78,
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.onPrimary,
-                        ),
-                      ),
+          return AppShimmer(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < 5; i++) ...[
+                    if (i > 0) const SizedBox(width: 12),
+                    ShimmerBox(
+                      width: categoryWidth,
+                      height: categoryWidth / 0.78,
+                      radius: 14,
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
           );
         }
@@ -286,9 +285,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         if (!state.productsApi.isSuccess) {
-          return Center(
-            child: CircularProgressIndicator(color: AppColors.onPrimary),
-          );
+          return ProductShimmerWidget(columnCount: columnCount);
         }
 
         final products = state.productsApi.data ?? [];

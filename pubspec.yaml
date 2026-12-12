@@ -25,6 +25,8 @@ dependencies:
   shared_preferences: ^2.5.6
   fluttertoast: ^10.0.3
   google_fonts: ^9.0.0
+  cached_network_image: ^4.1.1
+  shimmer: ^4.0.0
 
 
 
