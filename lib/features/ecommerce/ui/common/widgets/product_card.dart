@@ -1,3 +1,5 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:elegancia/features/ecommerce/ui/common/widgets/shimmer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -37,6 +39,8 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = AppTheme.lightTheme.textTheme;
+    final width = MediaQuery.of(context).size.width;
+    final height = width / 0.95;
 
     return Material(
       color: AppColors.white,
@@ -68,7 +72,17 @@ class ProductCard extends StatelessWidget {
                         fit: StackFit.expand,
                         children: [
                           if (imageAsset != null)
-                            Image.network(imageAsset!, fit: BoxFit.cover)
+                            CachedNetworkImage(
+                              imageUrl: imageAsset!,
+                              fit: BoxFit.cover,
+                              placeholder: (context, url) => ShimmerBox(
+                                height: height,
+                                width: width * 0.43,
+                                radius: 14,
+                              ),
+                              errorWidget: (context, url, error) =>
+                                  Icon(Icons.error),
+                            )
                           else
                             // Temporary placeholder until product image assets are added.
                             Container(
@@ -144,16 +158,17 @@ class ProductCard extends StatelessWidget {
                         runSpacing: 2,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(
-                            "$price",
-                            style: textTheme.bodySmall?.copyWith(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          if (oldPrice != null)
+                          if (oldPrice != null && oldPrice != 0)
                             Text(
-                              "${oldPrice!}",
+                              "$oldPrice",
+                              style: textTheme.bodySmall?.copyWith(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          if (oldPrice != null && oldPrice != 0)
+                            Text(
+                              "$price",
                               style: textTheme.bodySmall?.copyWith(
                                 fontSize: 10,
                                 color: AppColors.onPrimary.withValues(
@@ -163,6 +178,14 @@ class ProductCard extends StatelessWidget {
                                 decorationColor: AppColors.onPrimary.withValues(
                                   alpha: 0.45,
                                 ),
+                              ),
+                            ),
+                          if (oldPrice == null || oldPrice == 0)
+                            Text(
+                              "$price",
+                              style: textTheme.bodySmall?.copyWith(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                         ],

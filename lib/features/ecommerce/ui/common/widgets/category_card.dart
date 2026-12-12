@@ -1,3 +1,5 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:elegancia/features/ecommerce/ui/common/widgets/shimmer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -23,6 +25,8 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = AppTheme.lightTheme.textTheme;
+    final widthMedia = MediaQuery.of(context).size.width;
+    final height = widthMedia / 0.78;
 
     return SizedBox(
       width: width,
@@ -37,7 +41,13 @@ class CategoryCard extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),
                 child: imageAsset != null
-                    ? Image.network(imageAsset!, fit: BoxFit.cover)
+                    ? CachedNetworkImage(
+                        imageUrl: imageAsset!,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) =>
+                            ShimmerBox(height: height, width: width * 0.353, radius: 14),
+                        errorWidget: (context, url, error) => Icon(Icons.error),
+                      )
                     // Temporary placeholder until category image assets are added.
                     : Container(
                         color: AppColors.inputFill,
