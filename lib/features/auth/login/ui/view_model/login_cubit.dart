@@ -17,7 +17,9 @@ class LoginCubit extends Cubit<LoginState> {
       LoginRequest(email: email, password: password),
     );
     if (apiResult.isSuccess) {
-      emit(LoginState(loginState: BaseStates.success()));
+      emit(
+        LoginState(loginState: BaseStates.success(data: apiResult.getData())),
+      );
     } else {
       emit(
         LoginState(

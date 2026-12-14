@@ -9,11 +9,12 @@ class SharedPrefUtils {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  Future<void> saveToken(String token) async {
+  Future<void> saveToken(String token, String name) async {
     _prefs?.setString('token', token);
+    _prefs?.setString('name', name);
   }
 
-  Future<String?> getToken() async {
-    return _prefs?.getString('token');
+  Future<List<String?>> getToken() async {
+    return [_prefs?.getString('token'), _prefs?.getString('name')];
   }
 }
