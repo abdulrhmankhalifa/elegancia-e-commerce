@@ -37,7 +37,9 @@ class AuthInterceptor extends Interceptor {
     RequestInterceptorHandler handler,
   ) async {
     var prefs = getIt<SharedPrefUtils>();
-    options.headers.addAll({"token": await prefs.getToken()});
+    options.headers.addAll({
+      "token": await prefs.getToken().then((value) => value[0]),
+    });
 
     super.onRequest(options, handler);
   }

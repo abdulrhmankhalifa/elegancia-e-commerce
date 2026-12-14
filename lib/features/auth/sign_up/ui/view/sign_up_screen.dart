@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -7,11 +9,11 @@ import '../../../../../core/assets/app_images.dart';
 import '../../../../../core/assets/app_vectors.dart';
 import '../../../../../core/constants/auth_constants.dart';
 import '../../../../../core/di/di.dart';
-import '../../../../../core/routes/app_router.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_theme.dart';
 import '../../../../common/widgets/custom_text_field.dart';
 import '../../../../common/widgets/primary_button.dart';
+import '../../../../ecommerce/ui/main_tabs/main_tabs_screen.dart';
 import '../../../common/widgets/create_account_footer.dart';
 import '../view_model/sign_up_cubit.dart';
 import '../view_model/sign_up_state.dart';
@@ -56,7 +58,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
       bloc: signUpCubit,
       listener: (context, state) {
         if (state.signUpState.isSuccess) {
-          Navigator.pushReplacement(context, AppRouter.mainTabs);
+          final userName = state.signUpState.data?.user?.name ?? '';
+          log(userName);
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  MainTabsScreen(userName: userName),
+            ),
+          );
         }
         if (state.signUpState.isError) {
           Fluttertoast.showToast(

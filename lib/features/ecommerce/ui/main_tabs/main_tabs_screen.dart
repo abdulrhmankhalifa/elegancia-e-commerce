@@ -12,7 +12,8 @@ import '../tabs/profile/ui/view/profile_screen.dart';
 import '../tabs/wishlist/wishlist_screen.dart';
 
 class MainTabsScreen extends StatefulWidget {
-  const MainTabsScreen({super.key});
+  final String userName;
+  const MainTabsScreen({super.key, required this.userName});
 
   @override
   State<MainTabsScreen> createState() => _MainTabsScreenState();
@@ -41,7 +42,7 @@ class _MainTabsScreenState extends State<MainTabsScreen> {
             child: CategoriesScreen(),
           ),
           WishlistScreen(),
-          ProfileScreen(),
+          ProfileScreen(userName: widget.userName),
         ],
       ),
       bottomNavigationBar: _EleganciaBottomNavBar(

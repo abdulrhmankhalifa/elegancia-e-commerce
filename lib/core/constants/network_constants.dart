@@ -5,4 +5,6 @@ abstract class NetworkConstants {
   static const String categoriesApi = 'categories';
   static const String subCategoriesApi =
       'categories/{categoryId}/subcategories';
+
+  static const String cartApi = 'cart';
 }
