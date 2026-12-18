@@ -1,6 +1,7 @@
 import 'package:elegancia/features/cart/ui/view_model/cart_cubit.dart';
 import 'package:elegancia/features/cart/ui/view_model/cart_state.dart';
 import 'package:elegancia/features/ecommerce/ui/common/widgets/product_card.dart';
+import 'package:elegancia/features/ecommerce/ui/products/product_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -9,6 +10,7 @@ import '../../../../../core/di/di.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../common/widgets/build_header_widget.dart';
+import '../../domain/entity/product.dart';
 import '../common/widgets/product_shimmer_widget.dart';
 import '../tabs/home/ui/view_model/home_cubit.dart';
 import '../tabs/home/ui/view_model/home_state.dart';
@@ -89,7 +91,36 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                           product.id,
                                         ),
                                         isInCart: isInCart,
-                                        onTap: () {},
+                                        onTap: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  ProductDetailsScreen(
+                                                    product: Product(
+                                                      sold: product.sold,
+                                                      images: product.images,
+                                                      ratingsQuantity: product
+                                                          .ratingsQuantity,
+                                                      title: product.title,
+                                                      description:
+                                                          product.description,
+                                                      quantity:
+                                                          product.quantity,
+                                                      price: product.price,
+                                                      brand: product.brand,
+                                                      imageCover:
+                                                          product.imageCover,
+                                                      ratingsAverage: product
+                                                          .ratingsAverage,
+                                                      id: product.id,
+                                                      priceAfterDiscount: product
+                                                          .priceAfterDiscount,
+                                                    ),
+                                                  ),
+                                            ),
+                                          );
+                                        },
                                         onFavoriteTap: () {
                                           setState(() {
                                             if (!_favoriteIds.remove(

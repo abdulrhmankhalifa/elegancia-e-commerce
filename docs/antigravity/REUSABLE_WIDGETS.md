@@ -33,9 +33,11 @@
   - `foregroundColor` (`Color`, default `AppColors.white`)
   - `minHeight` (`double`, default `52`)
   - `borderRadius` (`double`, default `14`)
+  - `trailingIcon` (`IconData?`, optional)
 - **Used In:**
   - `lib/features/auth/login/ui/view/login_screen.dart` (Login button)
   - `lib/features/auth/create_account/ui/view/create_account_screen.dart` (Create Account button)
+  - `lib/features/ecommerce/ui/products/product_details_screen.dart` (Continue Shopping button)
 
 ## 3. `CreateAccountFooter`
 - **File Location:** `lib/features/auth/common/widgets/create_account_footer.dart`
