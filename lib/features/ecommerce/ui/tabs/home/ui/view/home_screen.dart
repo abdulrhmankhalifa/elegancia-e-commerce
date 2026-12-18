@@ -1,11 +1,14 @@
+import 'package:elegancia/features/cart/ui/view_model/cart_cubit.dart';
 import 'package:elegancia/features/ecommerce/ui/common/widgets/top_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../../../../core/constants/home_constants.dart';
 import '../../../../../../../core/di/di.dart';
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_theme.dart';
+import '../../../../../../cart/ui/view_model/cart_state.dart';
 import '../../../../common/widgets/app_search_bar.dart';
 import '../../../../common/widgets/category_card.dart';
 import '../../../../common/widgets/product_card.dart';
@@ -30,7 +33,6 @@ class _HomeScreenState extends State<HomeScreen> {
   late final PageController _bannerController;
   final TextEditingController _searchController = TextEditingController();
   final Set<String> _favoriteIds = <String>{};
-  final Set<String> _cartIds = <String>{};
   int _currentBannerIndex = 0;
   HomeCubit cubit = getIt();
 
@@ -39,6 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     cubit.getCategories();
     cubit.getProducts(null);
+    getIt<CartCubit>().getCart(); // <-- add this
     _bannerController = PageController(
       initialPage: _initialBannerPage,
       viewportFraction: 0.78,
@@ -285,63 +288,82 @@ class _HomeScreenState extends State<HomeScreen> {
         }
 
         final products = state.productsApi.data ?? [];
-        final rows = <Widget>[];
 
-        for (var i = 0; i < products.length; i += columnCount) {
-          if (i > 0) rows.add(const SizedBox(height: 12));
+        return BlocBuilder<CartCubit, CartState>(
+          bloc: getIt<CartCubit>(),
+          builder: (context, cartState) {
+            final rows = <Widget>[];
 
-          final rowChildren = <Widget>[];
-          for (var col = 0; col < columnCount; col++) {
-            if (col > 0) rowChildren.add(const SizedBox(width: 12));
+            for (var i = 0; i < products.length; i += columnCount) {
+              if (i > 0) rows.add(const SizedBox(height: 12));
 
-            final itemIndex = i + col;
-            if (itemIndex < products.length) {
-              final product = products[itemIndex];
-              rowChildren.add(
-                Expanded(
-                  child: ProductCard(
-                    title: product.title,
-                    subtitle: product.description,
-                    price: product.price,
-                    oldPrice: product.priceAfterDiscount,
-                    rating: product.ratingsAverage,
-                    imageAsset: product.imageCover,
-                    isFavorite: _favoriteIds.contains(product.id),
-                    isInCart: _cartIds.contains(product.id),
-                    onTap: () {},
-                    onFavoriteTap: () {
-                      setState(() {
-                        if (!_favoriteIds.remove(product.id)) {
-                          _favoriteIds.add(product.id);
-                        }
-                      });
-                    },
-                    onCartTap: () {
-                      setState(() {
-                        if (!_cartIds.remove(product.id)) {
-                          _cartIds.add(product.id);
-                        }
-                      });
-                    },
+              final rowChildren = <Widget>[];
+              for (var col = 0; col < columnCount; col++) {
+                if (col > 0) rowChildren.add(const SizedBox(width: 12));
+
+                final itemIndex = i + col;
+                if (itemIndex < products.length) {
+                  final product = products[itemIndex];
+                  final isInCart = cartState.isProductInCart(product.id);
+
+                  rowChildren.add(
+                    Expanded(
+                      child: ProductCard(
+                        title: product.title,
+                        subtitle: product.description,
+                        price: product.price,
+                        oldPrice: product.priceAfterDiscount,
+                        rating: product.ratingsAverage,
+                        imageAsset: product.imageCover,
+                        isFavorite: _favoriteIds.contains(product.id),
+                        isInCart: isInCart,
+                        onTap: () {},
+                        onFavoriteTap: () {
+                          setState(() {
+                            if (!_favoriteIds.remove(product.id)) {
+                              _favoriteIds.add(product.id);
+                            }
+                          });
+                        },
+                        onCartTap: () {
+                          final cartCubit = getIt<CartCubit>();
+                          if (isInCart) {
+                            cartCubit.removeProductFromCart(product.id);
+                            Fluttertoast.showToast(
+                              msg: 'Product removed from cart',
+                              backgroundColor: AppColors.secondary,
+                              textColor: Colors.white,
+                            );
+                          } else {
+                            cartCubit.addProductToCart(product.id);
+                            Fluttertoast.showToast(
+                              msg: 'Product added to cart',
+                              backgroundColor: Colors.green,
+                              textColor: Colors.white,
+                            );
+                          }
+                        },
+                      ),
+                    ),
+                  );
+                } else {
+                  rowChildren.add(const Expanded(child: SizedBox.shrink()));
+                }
+              }
+
+              rows.add(
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: rowChildren,
                   ),
                 ),
               );
-            } else {
-              rowChildren.add(const Expanded(child: SizedBox.shrink()));
             }
-          }
 
-          rows.add(
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: rowChildren,
-              ),
-            ),
-          );
-        }
-
-        return Column(children: rows);
+            return Column(children: rows);
+          },
+        );
       },
     );
   }

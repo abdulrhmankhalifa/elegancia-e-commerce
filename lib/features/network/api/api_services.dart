@@ -7,6 +7,7 @@ import '../../../core/constants/network_constants.dart';
 import '../models/request/add_product_to_cart.dart';
 import '../models/request/login_request.dart';
 import '../models/request/sign_up_request.dart';
+import '../models/request/update_cart_qty.dart';
 import '../models/response/auth/auth_response.dart';
 import '../models/response/ecommerce/categories/categories_response.dart';
 import '../models/response/ecommerce/products/products_response.dart';
@@ -39,9 +40,13 @@ abstract class ApiServices {
   Future<void> addProductToCart(@Body() AddProductToCart request);
   @GET(NetworkConstants.cartApi)
   Future<CartResponse> getCart();
-
   @DELETE('${NetworkConstants.cartApi}/{productId}')
   Future<CartResponse> removeProductFromCart(
     @Path('productId') String productId,
+  );
+  @PUT('${NetworkConstants.cartApi}/{productId}')
+  Future<CartResponse> updateCartQty(
+    @Path() String productId,
+    @Body() UpdateCartQty request,
   );
 }
