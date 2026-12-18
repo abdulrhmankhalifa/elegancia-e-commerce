@@ -8,10 +8,12 @@
 | Main Tabs Screen | UI Implemented | `lib/features/ecommerce/ui/main_tabs/main_tabs_screen.dart` | None | Hosts the 4-tab SVG bottom navigation bar (`Home`, `Categories`, `Wishlist`, `Profile`) with `HomeScreen`, `CategoriesScreen`, `WishlistScreen`, and `ProfileScreen`. |
 | Home Screen | UI Implemented + Cubit Wired | `lib/features/ecommerce/ui/tabs/home/ui/view/home_screen.dart` | `AppSearchBar`, `CategoryCard`, `ProductCard` | Wired to `HomeCubit` for categories & products; banner carousel uses `HomeConstants.banners` placeholders. |
 | Categories Screen | UI Implemented + Cubit Wired | `lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart` | `TopBarWidget`, `AppSearchBar`, `CategoryCard`, `AppShimmer` | Wired to `CategoryCubit` for categories API; card tap navigation pending. |
-| Sub Category Screen | UI Implemented (Mock Data + Placeholders) | `lib/features/ecommerce/ui/tabs/categories/ui/view/sub_category_screen.dart` | `CategoryCard` | Matches Figma Sub Category screenshot (`Men` header + divider, 3-column grid on phones / 4 on tablets, bottom nav bar) using `CategoryCard` placeholders. |
+| Sub Category Screen | UI Implemented + Cubit Wired | `lib/features/ecommerce/ui/sub_category/ui/view/sub_category_screen.dart` | `CategoryCard`, `AppShimmer` | Moved to `sub_category/` and wired to `SubCategoryCubit`. |
+| Products List Screen | UI Implemented + Cubit Wired | `lib/features/ecommerce/ui/products/products_screen.dart` | `BuildHeaderWidget`, `ProductCard`, `ProductShimmerWidget` | Displays 2-column product grid wired to `HomeCubit` & `CartCubit`. |
+| Product Details Screen | UI Implemented (Mock Data + Placeholders) | `lib/features/ecommerce/ui/products/product_details_screen.dart` | `PrimaryButton`, `ShimmerBox` | Matches Figma Product Details screenshot with top bar icons, hero image/placeholder, title/brand/price/rating, description, live total price + quantity stepper, `"Continue Shopping ->"` button, and bottom nav bar. |
 
 ## Remaining UI Work
-- Wishlist tab, Profile tab, Cart, Search, Product Details, and Forgot Password screens pending Figma screenshots.
+- Wishlist tab, Search, and Forgot Password screens pending Figma screenshots.
 - Replace temporary category/banner placeholders with real image assets or API URLs where applicable.
 
 ## Known UI Issues

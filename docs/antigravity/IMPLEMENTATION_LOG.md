@@ -119,3 +119,28 @@
   - None.
 - **Remaining Tasks:**
   - Wire navigation from `CategoriesScreen` cards to `SubCategoryScreen` and connect sub-category API/assets when requested; implement Wishlist, Profile, Cart, and Product Details screens.
+
+## Task 6: Product Details Screen UI Implementation
+- **Date:** 2026-12-18
+- **Files Created:**
+  - None (replaced existing stub in `lib/features/ecommerce/ui/products/product_details_screen.dart`)
+- **Files Modified:**
+  - `lib/features/common/widgets/primary_button.dart`
+  - `lib/features/ecommerce/ui/products/product_details_screen.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Reused `PrimaryButton` (extended with optional `trailingIcon` parameter while keeping existing callers unchanged) and `ShimmerBox`.
+  - Reused `AppVectors` (`search`, `cart`, `favorite`, `inFavorite`, `shoppingBag`, `star`, `homeTab`, `categoryTab`, `wishlistTab`, `profileTab`).
+- **Important Implementation Decisions:**
+  - Added optional `Product? product` parameter on `ProductDetailsScreen`, falling back to the Figma mock data (`Woman Shawl`, `DeFacto`, `149EGP`, `200EGP`, `4.5`, description, initial quantity `2`, `Total Price: 298`) when `product` is `null`.
+  - Used `AppVectors.shoppingBag` inside a white `AspectRatio(0.85)` container as a temporary visual placeholder when no `imageCover` URL is provided, and `CachedNetworkImage` with `ShimmerBox` when a URL is present.
+  - Built a local `_QuantityStepper` widget matching the rounded espresso-brown quantity block in the Figma screenshot (avoiding modifications to `CartItemWidget`'s compact pill `QuantitySelector`).
+  - Used `LayoutBuilder` + `SingleChildScrollView` + `ConstrainedBox` (`MainAxisAlignment.spaceBetween`) so the Total Price and Continue Shopping CTA sit near the bottom on standard screens and scroll cleanly on small screens or large text scaling.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Wire product tap navigation from `HomeScreen` and `ProductsScreen` to `ProductDetailsScreen`, connect Search/Cart/Wishlist/BottomBar actions, and implement remaining screens from Figma.

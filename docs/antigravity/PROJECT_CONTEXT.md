@@ -51,6 +51,7 @@ lib/
     ├── common/
     │   ├── base_states.dart
     │   └── widgets/
+    │       ├── build_header_widget.dart
     │       ├── custom_text_field.dart
     │       └── primary_button.dart
     ├── ecommerce/
@@ -72,12 +73,21 @@ lib/
     │       │       └── top_bar_widget.dart
     │       ├── main_tabs/
     │       │   └── main_tabs_screen.dart
+    │       ├── products/
+    │       │   ├── product_details_screen.dart
+    │       │   ├── products_screen.dart
+    │       │   └── widgets/
+    │       │       └── cart_item_widget.dart
+    │       ├── sub_category/
+    │       │   └── ui/
+    │       │       ├── view/
+    │       │       │   └── sub_category_screen.dart
+    │       │       └── view_model/
     │       └── tabs/
     │           ├── categories/
     │           │   └── ui/
     │           │       ├── view/
-    │           │       │   ├── categories_screen.dart
-    │           │       │   └── sub_category_screen.dart
+    │           │       │   └── categories_screen.dart
     │           │       └── view_model/
     │           │           ├── category_cubit.dart
     │           │           └── category_state.dart

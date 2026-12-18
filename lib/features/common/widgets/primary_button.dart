@@ -14,6 +14,7 @@ class PrimaryButton extends StatelessWidget {
     this.foregroundColor = AppColors.white,
     this.minHeight = 52,
     this.borderRadius = 14,
+    this.trailingIcon,
   });
 
   final String label;
@@ -23,6 +24,7 @@ class PrimaryButton extends StatelessWidget {
   final Color foregroundColor;
   final double minHeight;
   final double borderRadius;
+  final IconData? trailingIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -53,12 +55,31 @@ class PrimaryButton extends StatelessWidget {
                     valueColor: AlwaysStoppedAnimation<Color>(foregroundColor),
                   ),
                 )
-              : Text(
+              : trailingIcon == null
+              ? Text(
                   label,
                   style: textTheme.titleMedium?.copyWith(
                     color: foregroundColor,
                     fontWeight: FontWeight.w600,
                   ),
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        label,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.titleMedium?.copyWith(
+                          color: foregroundColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Icon(trailingIcon, color: foregroundColor, size: 20),
+                  ],
                 ),
         ),
       ),
