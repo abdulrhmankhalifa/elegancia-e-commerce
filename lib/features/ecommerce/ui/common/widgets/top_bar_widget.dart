@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../../../core/assets/app_images.dart';
 import '../../../../../core/assets/app_vectors.dart';
+import '../../../../../core/routes/app_router.dart';
 
 class TopBarWidget extends StatelessWidget {
   final double horizontalPadding;
@@ -26,7 +27,9 @@ class TopBarWidget extends StatelessWidget {
             fit: BoxFit.contain,
           ),
           InkWell(
-            onTap: () {},
+            onTap: () {
+              Navigator.push(context, AppRouter.cart);
+            },
             child: SvgPicture.asset(AppVectors.cart, width: 30, height: 30),
           ),
         ],

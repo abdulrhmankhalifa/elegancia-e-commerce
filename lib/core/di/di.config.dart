@@ -22,7 +22,7 @@ import '../../features/auth/login/data/data_source/repository/login_repository_i
     as _i823;
 import '../../features/auth/login/domain/repository/login_repository.dart'
     as _i354;
-import '../../features/auth/login/domain/usecase/login_usecase.dart' as _i817;
+import '../../features/auth/login/domain/usecase/login_usecase.dart' as _i818;
 import '../../features/auth/login/ui/view_model/login_cubit.dart' as _i119;
 import '../../features/auth/sign_up/data/data_source/repository/sign_up_repository_impl.dart'
     as _i790;
@@ -35,6 +35,22 @@ import '../../features/auth/sign_up/domain/repository/sign_up_repository.dart'
 import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
     as _i775;
 import '../../features/auth/sign_up/ui/view_model/sign_up_cubit.dart' as _i435;
+import '../../features/cart/data/mapper/cart_mapper.dart' as _i817;
+import '../../features/cart/data/repository/cart_repository_impl.dart'
+    as _i1063;
+import '../../features/cart/data/repository/data_sources/cart_remote_data_source.dart'
+    as _i369;
+import '../../features/cart/data/repository/data_sources/cart_remote_data_source_impl.dart'
+    as _i532;
+import '../../features/cart/domain/repository/cart_repository.dart' as _i26;
+import '../../features/cart/domain/usecases/add_product_to_cart_usecase.dart'
+    as _i598;
+import '../../features/cart/domain/usecases/get_cart_usecase.dart' as _i179;
+import '../../features/cart/domain/usecases/remove_product_to_cart_usecase.dart'
+    as _i938;
+import '../../features/cart/domain/usecases/update_cart_qty_usecase.dart'
+    as _i380;
+import '../../features/cart/ui/view_model/cart_cubit.dart' as _i1070;
 import '../../features/ecommerce/data/mapper/category_mapper.dart' as _i88;
 import '../../features/ecommerce/data/mapper/product_mapper.dart' as _i362;
 import '../../features/ecommerce/data/mapper/sub_category_mapper.dart' as _i363;
@@ -97,11 +113,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i362.ProductMapper>(),
       ),
     );
+    gh.factory<_i817.CartMapper>(
+      () => _i817.CartMapper(gh<_i362.ProductMapper>()),
+    );
     gh.factory<_i1059.GetCategoriesUsecase>(
       () => _i1059.GetCategoriesUsecase(gh<_i99.HomeRepository>()),
     );
     gh.factory<_i176.GetProductsUsecase>(
       () => _i176.GetProductsUsecase(gh<_i99.HomeRepository>()),
+    );
+    gh.factory<_i369.CartRemoteDataSource>(
+      () => _i532.CartRemoteDataSourceImpl(gh<_i392.ApiServices>()),
     );
     gh.factory<_i82.HomeCubit>(
       () => _i82.HomeCubit(
@@ -142,17 +164,43 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i435.SignUpCubit>(
       () => _i435.SignUpCubit(gh<_i775.SignUpUsecase>()),
     );
+    gh.factory<_i26.CartRepository>(
+      () => _i1063.CartRepositoryImpl(
+        gh<_i369.CartRemoteDataSource>(),
+        gh<_i817.CartMapper>(),
+      ),
+    );
     gh.factory<_i303.GetSubCategoryUsecase>(
       () => _i303.GetSubCategoryUsecase(gh<_i158.SubCategoryRepository>()),
     );
-    gh.factory<_i817.LoginUsecase>(
-      () => _i817.LoginUsecase(gh<_i354.LoginRepository>()),
+    gh.factory<_i818.LoginUsecase>(
+      () => _i818.LoginUsecase(gh<_i354.LoginRepository>()),
     );
     gh.factory<_i831.SubCategoryCubit>(
       () => _i831.SubCategoryCubit(gh<_i303.GetSubCategoryUsecase>()),
     );
+    gh.factory<_i598.AddProductToCartUsecase>(
+      () => _i598.AddProductToCartUsecase(gh<_i26.CartRepository>()),
+    );
+    gh.factory<_i179.GetCartUsecase>(
+      () => _i179.GetCartUsecase(gh<_i26.CartRepository>()),
+    );
+    gh.factory<_i938.RemoveProductFromCartUsecase>(
+      () => _i938.RemoveProductFromCartUsecase(gh<_i26.CartRepository>()),
+    );
+    gh.factory<_i380.UpdateCartQtyUsecase>(
+      () => _i380.UpdateCartQtyUsecase(gh<_i26.CartRepository>()),
+    );
     gh.factory<_i119.LoginCubit>(
-      () => _i119.LoginCubit(gh<_i817.LoginUsecase>()),
+      () => _i119.LoginCubit(gh<_i818.LoginUsecase>()),
+    );
+    gh.singleton<_i1070.CartCubit>(
+      () => _i1070.CartCubit(
+        gh<_i598.AddProductToCartUsecase>(),
+        gh<_i179.GetCartUsecase>(),
+        gh<_i938.RemoveProductFromCartUsecase>(),
+        gh<_i380.UpdateCartQtyUsecase>(),
+      ),
     );
     return this;
   }

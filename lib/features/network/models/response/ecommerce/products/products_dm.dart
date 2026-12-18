@@ -41,7 +41,9 @@ class ProductsDm {
 
   ProductsDm.fromJson(Map<String, dynamic> json) {
     sold = json['sold'];
-    images = json['images'].cast<String>();
+    images = json['images'] != null
+        ? (json['images'] as List).cast<String>()
+        : null;
     if (json['subcategory'] != null) {
       subcategory = <CategoryDm>[];
       json['subcategory'].forEach((v) {
@@ -62,7 +64,7 @@ class ProductsDm {
     ratingsAverage = json['ratingsAverage']?.toDouble();
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    id = json['id'];
+    id = json['id'] ?? json['_id'];
     priceAfterDiscount = json['priceAfterDiscount'];
   }
 
