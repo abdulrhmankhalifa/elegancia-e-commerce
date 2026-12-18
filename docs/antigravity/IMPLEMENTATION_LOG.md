@@ -77,3 +77,70 @@
   - None.
 - **Remaining Tasks:**
   - Implement Categories, Wishlist, Profile, Cart, and Product Details screens from Figma screenshots and replace temporary image placeholders with final assets.
+
+## Task 4: Category Screen UI Implementation
+- **Date:** 2026-12-12
+- **Files Created:**
+  - None (replaced existing stub in `lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart`)
+- **Files Modified:**
+  - `lib/features/ecommerce/ui/tabs/categories/ui/view/categories_screen.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Reused `AppSearchBar` and `CategoryCard` from `lib/features/ecommerce/ui/common/widgets/`.
+- **Important Implementation Decisions:**
+  - Built `CategoriesScreen` as a tab body (`ColoredBox` + `SafeArea(bottom: false)`) matching `HomeScreen`, since `MainTabsScreen` already provides the `Scaffold` and bottom navigation bar.
+  - Used `MockCategoryItem` with the 4 screenshot categories (`Women`, `Men`, `Music`, `Home`) and `imageAsset: null` so `CategoryCard` renders its documented placeholder until real images/API wiring are requested.
+  - Used `LayoutBuilder` + `Wrap` with responsive card widths (2 columns on phones, 3 on >=600dp tablets) and local search filtering on `_searchController`.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Implement Wishlist, Profile, Cart, and Product Details screens from Figma screenshots and wire Categories tab to API/navigation when requested.
+
+## Task 5: Sub Category Screen UI Implementation
+- **Date:** 2026-12-12
+- **Files Created:**
+  - `lib/features/ecommerce/ui/tabs/categories/ui/view/sub_category_screen.dart`
+- **Files Modified:**
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Reused `CategoryCard` from `lib/features/ecommerce/ui/common/widgets/category_card.dart`.
+- **Important Implementation Decisions:**
+  - Placed `SubCategoryScreen` in `lib/features/ecommerce/ui/tabs/categories/ui/view/sub_category_screen.dart` alongside `CategoriesScreen`.
+  - Built a standalone `Scaffold` with the `< Men` header + divider, responsive `Wrap` grid (3 columns on phones, 4 on `>=600`dp tablets) using `CategoryCard` and `MockCategoryItem` (`T-Shirt`, `Shorts`, `Jeans`, `Pants`, `Footwear`, `Suits` with `imageAsset: null` placeholders), and the matching 4-icon bottom navigation bar without modifying `MainTabsScreen` or `CategoriesScreen`.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Wire navigation from `CategoriesScreen` cards to `SubCategoryScreen` and connect sub-category API/assets when requested; implement Wishlist, Profile, Cart, and Product Details screens.
+
+## Task 6: Product Details Screen UI Implementation
+- **Date:** 2026-12-18
+- **Files Created:**
+  - None (replaced existing stub in `lib/features/ecommerce/ui/products/product_details_screen.dart`)
+- **Files Modified:**
+  - `lib/features/common/widgets/primary_button.dart`
+  - `lib/features/ecommerce/ui/products/product_details_screen.dart`
+  - `docs/antigravity/PROJECT_CONTEXT.md`
+  - `docs/antigravity/SCREENS_PROGRESS.md`
+  - `docs/antigravity/REUSABLE_WIDGETS.md`
+  - `docs/antigravity/IMPLEMENTATION_LOG.md`
+  - `docs/antigravity/NEXT_STEPS.md`
+- **Reusable Widgets Created or Reused:**
+  - Reused `PrimaryButton` (extended with optional `trailingIcon` parameter while keeping existing callers unchanged) and `ShimmerBox`.
+  - Reused `AppVectors` (`search`, `cart`, `favorite`, `inFavorite`, `shoppingBag`, `star`, `homeTab`, `categoryTab`, `wishlistTab`, `profileTab`).
+- **Important Implementation Decisions:**
+  - Added optional `Product? product` parameter on `ProductDetailsScreen`, falling back to the Figma mock data (`Woman Shawl`, `DeFacto`, `149EGP`, `200EGP`, `4.5`, description, initial quantity `2`, `Total Price: 298`) when `product` is `null`.
+  - Used `AppVectors.shoppingBag` inside a white `AspectRatio(0.85)` container as a temporary visual placeholder when no `imageCover` URL is provided, and `CachedNetworkImage` with `ShimmerBox` when a URL is present.
+  - Built a local `_QuantityStepper` widget matching the rounded espresso-brown quantity block in the Figma screenshot (avoiding modifications to `CartItemWidget`'s compact pill `QuantitySelector`).
+  - Used `LayoutBuilder` + `SingleChildScrollView` + `ConstrainedBox` (`MainAxisAlignment.spaceBetween`) so the Total Price and Continue Shopping CTA sit near the bottom on standard screens and scroll cleanly on small screens or large text scaling.
+- **Errors Encountered & Resolution:**
+  - None.
+- **Remaining Tasks:**
+  - Wire product tap navigation from `HomeScreen` and `ProductsScreen` to `ProductDetailsScreen`, connect Search/Cart/Wishlist/BottomBar actions, and implement remaining screens from Figma.

@@ -13,6 +13,7 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_theme.dart';
 import '../../../../common/widgets/custom_text_field.dart';
 import '../../../../common/widgets/primary_button.dart';
+import '../../../../ecommerce/ui/main_tabs/main_tabs_screen.dart';
 import '../view_model/login_cubit.dart';
 import '../view_model/login_state.dart';
 
@@ -38,11 +39,19 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = AppTheme.lightTheme.textTheme;
+
     return BlocListener<LoginCubit, LoginState>(
       bloc: loginCubit,
       listener: (context, state) {
         if (state.loginState.isSuccess) {
-          Navigator.pushReplacement(context, AppRouter.mainTabs);
+          final userName = state.loginState.data?.user?.name ?? '';
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  MainTabsScreen(userName: userName),
+            ),
+          );
         }
         if (state.loginState.isError) {
           Fluttertoast.showToast(

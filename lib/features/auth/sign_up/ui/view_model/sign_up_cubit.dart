@@ -29,7 +29,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       ),
     );
     if (apiResult.isSuccess) {
-      emit(SignUpState(signUpState: BaseStates.success()));
+      emit(SignUpState(signUpState: BaseStates.success(data: apiResult.getData())));
     } else {
       emit(
         SignUpState(

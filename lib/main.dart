@@ -6,6 +6,8 @@ import 'features/splash/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // final prefs = await SharedPreferences.getInstance();
+  // await prefs.clear();
   await SharedPrefUtils.init();
   configureDependencies();
 

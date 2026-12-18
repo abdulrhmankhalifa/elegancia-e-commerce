@@ -1,3 +1,4 @@
+import 'package:elegancia/features/network/models/response/auth/auth_response.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../network/models/request/sign_up_request.dart';
@@ -9,6 +10,6 @@ class SignUpUsecase {
   final SignUpRepository _signUpRepository;
   SignUpUsecase(this._signUpRepository);
 
-  Future<ApiResult<void>> signUp(SignUpRequest request) =>
+  Future<ApiResult<AuthResponse>> signUp(SignUpRequest request) =>
       _signUpRepository.signUp(request);
 }
